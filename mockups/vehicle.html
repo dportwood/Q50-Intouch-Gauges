@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=800">
+<title>Tires and vehicle health</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}
+.cf{background-color:#111;background-image:linear-gradient(27deg,#0b0b0b 5px,transparent 5px),linear-gradient(207deg,#0b0b0b 5px,transparent 5px),linear-gradient(27deg,#1d1d1d 5px,transparent 5px),linear-gradient(207deg,#1d1d1d 5px,transparent 5px),linear-gradient(90deg,#161616 10px,transparent 10px),linear-gradient(#181818 25%,#131313 25%,#131313 50%,transparent 50%,transparent 75%,#202020 75%,#202020);background-size:20px 20px;background-position:0 5px,10px 0,0 10px,10px 5px,0 0,0 0}
+.sheen{position:absolute;inset:0;pointer-events:none;background:radial-gradient(90% 70% at 25% -10%,rgba(255,255,255,.09),transparent 60%),radial-gradient(120% 90% at 50% 125%,rgba(0,0,0,.7),transparent 60%)}
+.card{background:rgba(22,22,25,.74);border:1px solid rgba(255,255,255,.08);border-radius:20px;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:inset 0 1px 0 rgba(255,255,255,.06);box-sizing:border-box;position:relative}
+.lbl{font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:#98989F}
+.num{font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.rail a{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;color:#8E8E93}
+.rail a.on{background:rgba(255,255,255,.13);color:#fff}
+.row{display:flex;align-items:center;gap:12px;padding:0 14px;height:50px;border-bottom:1px solid rgba(255,255,255,.07)}
+.ic{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+</style>
+<style>html,body{background:#000}</style>
+</head>
+<body>
+<div class="cf" style="width:800px;height:480px;position:relative;overflow:hidden;display:flex;font-family:Inter,system-ui,sans-serif;color:#fff">
+<div class="sheen"></div>
+<nav class="rail" aria-label="App sections" style="width:76px;flex-shrink:0;display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 0;background:rgba(0,0,0,.55);border-right:1px solid rgba(255,255,255,.06);position:relative;box-sizing:border-box">
+<a href="home.html" aria-label="Home"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"></rect><rect x="14" y="3" width="7" height="7" rx="2"></rect><rect x="3" y="14" width="7" height="7" rx="2"></rect><rect x="14" y="14" width="7" height="7" rx="2"></rect></svg></a>
+<a href="engine.html" aria-label="Engine gauges"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17a8 8 0 1 1 16 0"></path><path d="M12 17l4-5"></path></svg></a>
+<a href="race-hud.html" aria-label="Race HUD"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"></path></svg></a>
+<a href="chassis.html" aria-label="Chassis and G-force"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="4"></circle><path d="M12 3v18M3 12h18"></path></svg></a>
+<a class="on" href="vehicle.html" aria-label="Tires and health"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="3"></circle><path d="M12 3v6M12 15v6M3 12h6M15 12h6"></path></svg></a>
+<a href="timer.html" aria-label="Performance timer"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"></circle><path d="M12 9v4l3 2M9 2h6"></path></svg></a>
+<a href="explorer.html" aria-label="Data Explorer"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h8M4 18h5"></path><circle cx="16.5" cy="15.5" r="3.5"></circle><path d="M19 18l2.5 2.5"></path></svg></a>
+<div style="flex-grow:1"></div>
+<a href="settings.html" aria-label="Settings"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"></path><circle cx="15" cy="7" r="2"></circle><circle cx="9" cy="17" r="2"></circle></svg></a>
+</nav>
+<main style="flex-grow:1;min-width:0;position:relative;padding:16px;display:flex;flex-direction:column;gap:12px;box-sizing:border-box">
+<header style="display:flex;align-items:center;justify-content:space-between;height:28px">
+<h1 style="margin:0;font-size:22px;font-weight:700;letter-spacing:-.02em">Vehicle</h1>
+<span style="font-size:12px;font-weight:600;padding:5px 11px;border-radius:999px;background:rgba(255,159,10,.16);color:#FFB340">1 alert</span>
+</header>
+<div style="flex-grow:1;min-height:0;display:grid;grid-template-columns:300px minmax(0,1fr);gap:12px">
+
+<section class="card" style="padding:16px;display:flex;flex-direction:column">
+<div style="display:flex;justify-content:space-between"><span class="lbl">Tire pressure</span><span class="lbl">Target 36 psi</span></div>
+<div style="position:relative;flex-grow:1;margin-top:6px">
+<svg width="268" height="340" viewBox="0 0 268 340" role="img" aria-label="Top view of the car with four tires" style="position:absolute;inset:0">
+<rect x="104" y="44" width="16" height="44" rx="6" fill="#3A3A3C"></rect><rect x="148" y="44" width="16" height="44" rx="6" fill="#3A3A3C"></rect>
+<rect x="104" y="246" width="16" height="44" rx="6" fill="#3A3A3C"></rect><rect x="148" y="246" width="16" height="44" rx="6" fill="#FF9F0A"></rect>
+<path d="M134 22c22 0 34 8 34 30v230c0 24-12 34-34 34s-34-10-34-34V52c0-22 12-30 34-30z" fill="#2C2C2E" stroke="rgba(255,255,255,.25)" stroke-width="1.5"></path>
+<path d="M108 118c8-12 44-12 52 0l-6 36h-40z" fill="#0f0f10"></path>
+<path d="M112 238c8 10 36 10 44 0l-4-28h-36z" fill="#0f0f10"></path>
+<rect x="114" y="158" width="40" height="48" rx="8" fill="#38383A"></rect>
+</svg>
+<div style="position:absolute;left:0;top:38px;display:flex;flex-direction:column"><span class="num" style="font-size:30px;font-weight:700;line-height:1">36</span><span class="lbl">FL psi</span></div>
+<div style="position:absolute;right:0;top:38px;display:flex;flex-direction:column;align-items:flex-end"><span class="num" style="font-size:30px;font-weight:700;line-height:1">36</span><span class="lbl">FR psi</span></div>
+<div style="position:absolute;left:0;top:240px;display:flex;flex-direction:column"><span class="num" style="font-size:30px;font-weight:700;line-height:1">35</span><span class="lbl">RL psi</span></div>
+<div style="position:absolute;right:0;top:240px;display:flex;flex-direction:column;align-items:flex-end"><span class="num" style="font-size:30px;font-weight:700;line-height:1;color:#FF9F0A">31</span><span class="lbl" style="color:#FFB340">RR low</span></div>
+</div>
+</section>
+
+<section class="card" style="padding:4px 0;display:flex;flex-direction:column;overflow:hidden">
+<div class="row"><span class="ic" style="background:#30D158"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="12" rx="2"></rect><path d="M7 4v3M17 4v3M7 13h3M15 11v4M13 13h4"></path></svg></span><span style="flex-grow:1;font-size:15px;font-weight:500">Battery</span><span class="num" style="font-size:15px;font-weight:600">14.3 V</span></div>
+<div class="row"><span class="ic" style="background:#FF9F0A"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14c3-4 6-6 9-6h6l3 3v3H3z"></path><path d="M12 8V5"></path><path d="M3 18h18"></path></svg></span><span style="flex-grow:1;font-size:15px;font-weight:500">Next oil change</span><span class="num" style="font-size:15px;font-weight:600">1,240 mi</span></div>
+<div class="row"><span class="ic" style="background:#64D2FF"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"></path><circle cx="12" cy="18" r="3"></circle><path d="M16 6h3M16 10h3"></path></svg></span><span style="flex-grow:1;font-size:15px;font-weight:500">Outside air</span><span class="num" style="font-size:15px;font-weight:600">68°F</span></div>
+<div class="row"><span class="ic" style="background:#8E8E93"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17a8 8 0 1 1 16 0"></path><path d="M12 17l4-5"></path></svg></span><span style="flex-grow:1;font-size:15px;font-weight:500">Odometer</span><span class="num" style="font-size:15px;font-weight:600">24,812 mi</span></div>
+<div class="row"><span class="ic" style="background:#30D158"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4h10l4 4v13z"></path><path d="M12 12h3"></path></svg></span><span style="flex-grow:1;font-size:15px;font-weight:500">Doors &amp; trunk</span><span style="font-size:15px;font-weight:600;color:#4ADE80">Closed</span></div>
+<div class="row"><span class="ic" style="background:#FFD60A"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 6c4 0 7 3 7 6s-3 6-7 6z"></path><path d="M3 8h7M3 12h7M3 16h7"></path></svg></span><span style="flex-grow:1;font-size:15px;font-weight:500">Headlights</span><span style="font-size:15px;font-weight:600;color:#98989F">Auto · low</span></div>
+<div class="row" style="border-bottom:0"><span class="ic" style="background:#BF5AF2"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"></circle><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"></path></svg></span><span style="flex-grow:1;font-size:15px;font-weight:500">Drive mode</span><span style="font-size:15px;font-weight:600;color:#98989F">Sport+</span></div>
+</section>
+
+</div>
+</main>
+</div>
+</body>
+</html>

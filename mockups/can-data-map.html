@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=800">
+<title>CAN bus data map</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.cf{background-color:#111;background-image:linear-gradient(27deg,#0b0b0b 5px,transparent 5px),linear-gradient(207deg,#0b0b0b 5px,transparent 5px),linear-gradient(27deg,#1d1d1d 5px,transparent 5px),linear-gradient(207deg,#1d1d1d 5px,transparent 5px),linear-gradient(90deg,#161616 10px,transparent 10px),linear-gradient(#181818 25%,#131313 25%,#131313 50%,transparent 50%,transparent 75%,#202020 75%,#202020);background-size:20px 20px;background-position:0 5px,10px 0,0 10px,10px 5px,0 0,0 0}
+.card{background:rgba(22,22,25,.82);border:1px solid rgba(255,255,255,.08);border-radius:22px;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-sizing:border-box}
+.chip{display:inline-flex;align-items:center;font-size:13px;font-weight:500;padding:7px 11px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.08);color:#F2F2F7}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.node{padding:14px 18px;border-radius:16px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);font-size:14px;font-weight:600}
+</style>
+<style>html,body{background:#000}</style>
+</head>
+<body>
+<div class="cf" style="width:1520px;box-sizing:border-box;padding:56px;display:flex;flex-direction:column;gap:28px;font-family:Inter,system-ui,sans-serif;color:#fff">
+<div style="display:flex;flex-direction:column;gap:10px;max-width:980px">
+<h1 style="margin:0;font-size:40px;font-weight:700;letter-spacing:-.025em">What the car can show on the lower screen</h1>
+<p style="margin:0;font-size:17px;line-height:1.5;color:#AEAEB2">Data channels grouped by how sure we are the InTouch unit can read them. The first column is already shown by GTR Meter or Red Sport, so the app can read it. The rest needs a logging drive to confirm.</p>
+</div>
+
+<section class="card" style="padding:22px 24px;display:flex;align-items:center;gap:16px;flex-wrap:wrap">
+<span style="font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:#98989F;width:120px">How data reaches the screen</span>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><span class="node">Engine ECU</span><span class="node">ABS / VDC</span><span class="node">TCU · TPMS</span><span class="node">Body module</span></div>
+<svg width="40" height="16" viewBox="0 0 40 16" aria-hidden="true"><path d="M2 8h32M28 2l6 6-6 6" fill="none" stroke="#8E8E93" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<span class="node" style="border-color:rgba(255,159,10,.5);color:#FFB340">CAN gateway</span>
+<svg width="40" height="16" viewBox="0 0 40 16" aria-hidden="true"><path d="M2 8h32M28 2l6 6-6 6" fill="none" stroke="#8E8E93" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<span class="node" style="background:rgba(255,69,58,.15);border-color:rgba(255,69,58,.5)">InTouch lower screen · App Garage</span>
+<p style="margin:0;flex-basis:100%;font-size:14px;color:#AEAEB2;line-height:1.5">The head unit only sees the messages the gateway passes to it. Anything in the middle columns may not reach it at all.</p>
+</section>
+
+<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;align-items:start">
+
+<section class="card" style="padding:22px;display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;align-items:center;gap:10px"><span style="width:10px;height:10px;border-radius:50%;background:#30D158"></span><h2 style="margin:0;font-size:19px;font-weight:700">Read today</h2></div>
+<p style="margin:0;font-size:14px;line-height:1.45;color:#AEAEB2">Shown by GTR Meter or Red Sport, so these reach the head unit.</p>
+<div class="chips"><span class="chip">Vehicle speed</span><span class="chip">Engine RPM</span><span class="chip">Gear</span><span class="chip">Boost</span><span class="chip">Oil temp</span><span class="chip">Coolant temp</span><span class="chip">Oil pressure</span><span class="chip">Throttle / pedal</span><span class="chip">Fuel flow</span><span class="chip">Tire pressure ×4</span><span class="chip">Brake lights</span><span class="chip">Turn signals</span><span class="chip">Power &amp; torque</span></div>
+</section>
+
+<section class="card" style="padding:22px;display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;align-items:center;gap:10px"><span style="width:10px;height:10px;border-radius:50%;background:#FFD60A"></span><h2 style="margin:0;font-size:19px;font-weight:700">Likely on the bus</h2></div>
+<p style="margin:0;font-size:14px;line-height:1.45;color:#AEAEB2">Other modules send these all the time. Confirm with one logging drive.</p>
+<div class="chips"><span class="chip">Steering angle &amp; rate</span><span class="chip">Wheel speeds ×4</span><span class="chip">Yaw rate</span><span class="chip">Lateral &amp; long. G</span><span class="chip">Brake pressure</span><span class="chip">Intake air temp</span><span class="chip">Battery voltage</span><span class="chip">Fuel level</span><span class="chip">Outside air temp</span><span class="chip">Odometer &amp; trip</span><span class="chip">Drive mode</span><span class="chip">Trans fluid temp</span><span class="chip">Cruise set speed</span><span class="chip">Doors, hood, trunk</span><span class="chip">Seatbelts</span><span class="chip">Headlights · high beam</span><span class="chip">Reverse</span><span class="chip">Parking brake</span><span class="chip">Climate settings</span></div>
+</section>
+
+<section class="card" style="padding:22px;display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;align-items:center;gap:10px"><span style="width:10px;height:10px;border-radius:50%;background:#FF9F0A"></span><h2 style="margin:0;font-size:19px;font-weight:700">Needs OBD requests</h2></div>
+<p style="margin:0;font-size:14px;line-height:1.45;color:#AEAEB2">The ECU only answers these when asked. The head unit may not be allowed to ask.</p>
+<div class="chips"><span class="chip">Air-fuel ratio</span><span class="chip">Ignition timing</span><span class="chip">Knock retard</span><span class="chip">Fuel trims</span><span class="chip">Mass airflow</span><span class="chip">Boost target</span><span class="chip">Catalyst temp</span><span class="chip">Fault codes</span></div>
+</section>
+
+<section class="card" style="padding:22px;display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;align-items:center;gap:10px"><span style="width:10px;height:10px;border-radius:50%;background:#64D2FF"></span><h2 style="margin:0;font-size:19px;font-weight:700">Calculated in the app</h2></div>
+<p style="margin:0;font-size:14px;line-height:1.45;color:#AEAEB2">Built from the channels above. No extra access needed.</p>
+<div class="chips"><span class="chip">0–60 · 60–130</span><span class="chip">¼ mile ET &amp; trap</span><span class="chip">Lap &amp; sector times</span><span class="chip">Peaks · min / max</span><span class="chip">Wheel slip</span><span class="chip">Instant &amp; trip mpg</span><span class="chip">Shift-point advice</span><span class="chip">Est. wheel hp</span><span class="chip">G from speed change</span></div>
+</section>
+
+</div>
+
+<section class="card" style="padding:22px 24px;display:flex;gap:24px;align-items:flex-start">
+<h2 style="margin:0;font-size:19px;font-weight:700;width:240px;flex-shrink:0">How to confirm the middle columns</h2>
+<p style="margin:0;font-size:15px;line-height:1.55;color:#D1D1D6">Add a hidden Data Explorer page to the app that lists every message ID the head unit receives and how its bytes change. Drive once, turning the wheel, braking, and switching drive modes. Each channel that moves gets a gauge. A CAN adapter on the OBD port shows the full bus, but it doesn't tell us what the head unit itself can see.</p>
+</section>
+</div>
+</body>
+</html>

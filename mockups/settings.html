@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=800">
+<title>Settings and backgrounds</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}
+.cf{background-color:#111;background-image:linear-gradient(27deg,#0b0b0b 5px,transparent 5px),linear-gradient(207deg,#0b0b0b 5px,transparent 5px),linear-gradient(27deg,#1d1d1d 5px,transparent 5px),linear-gradient(207deg,#1d1d1d 5px,transparent 5px),linear-gradient(90deg,#161616 10px,transparent 10px),linear-gradient(#181818 25%,#131313 25%,#131313 50%,transparent 50%,transparent 75%,#202020 75%,#202020);background-size:20px 20px;background-position:0 5px,10px 0,0 10px,10px 5px,0 0,0 0}
+.bg-forged{background-color:#0c0c0d}
+.bg-brush{background-color:#18191b;background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px),linear-gradient(180deg,#26272a,#131315)}
+.bg-black{background-color:#000}
+.sheen{position:absolute;inset:0;pointer-events:none;background:radial-gradient(90% 70% at 25% -10%,rgba(255,255,255,.09),transparent 60%),radial-gradient(120% 90% at 50% 125%,rgba(0,0,0,.7),transparent 60%)}
+.card{background:rgba(22,22,25,.74);border:1px solid rgba(255,255,255,.08);border-radius:20px;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:inset 0 1px 0 rgba(255,255,255,.06);box-sizing:border-box;position:relative}
+.lbl{font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:#98989F}
+.rail a{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;color:#8E8E93}
+.rail a.on{background:rgba(255,255,255,.13);color:#fff}
+.sw{font-family:Inter,sans-serif;color:#fff;background:rgba(255,255,255,.04);border-radius:14px;padding:6px;display:flex;flex-direction:column;gap:6px;cursor:pointer;text-align:left}
+.set{display:flex;align-items:center;justify-content:space-between;height:46px;padding:0 16px;border-top:1px solid rgba(255,255,255,.07);font-size:14px;font-weight:500}
+</style>
+<style>html,body{background:#000}</style>
+</head>
+<body>
+<div class="cf" style="width:800px;height:480px;position:relative;overflow:hidden;display:flex;font-family:Inter,system-ui,sans-serif;color:#fff">
+
+<div class="sheen"></div>
+<nav class="rail" aria-label="App sections" style="width:76px;flex-shrink:0;display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 0;background:rgba(0,0,0,.55);border-right:1px solid rgba(255,255,255,.06);position:relative;box-sizing:border-box">
+<a href="home.html" aria-label="Home"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"></rect><rect x="14" y="3" width="7" height="7" rx="2"></rect><rect x="3" y="14" width="7" height="7" rx="2"></rect><rect x="14" y="14" width="7" height="7" rx="2"></rect></svg></a>
+<a href="engine.html" aria-label="Engine gauges"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17a8 8 0 1 1 16 0"></path><path d="M12 17l4-5"></path></svg></a>
+<a href="race-hud.html" aria-label="Race HUD"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"></path></svg></a>
+<a href="chassis.html" aria-label="Chassis and G-force"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="4"></circle><path d="M12 3v18M3 12h18"></path></svg></a>
+<a href="vehicle.html" aria-label="Tires and health"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="3"></circle><path d="M12 3v6M12 15v6M3 12h6M15 12h6"></path></svg></a>
+<a href="timer.html" aria-label="Performance timer"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"></circle><path d="M12 9v4l3 2M9 2h6"></path></svg></a>
+<a href="explorer.html" aria-label="Data Explorer"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h8M4 18h5"></path><circle cx="16.5" cy="15.5" r="3.5"></circle><path d="M19 18l2.5 2.5"></path></svg></a>
+<div style="flex-grow:1"></div>
+<a class="on" href="settings.html" aria-label="Settings"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"></path><circle cx="15" cy="7" r="2"></circle><circle cx="9" cy="17" r="2"></circle></svg></a>
+</nav>
+<main style="flex-grow:1;min-width:0;position:relative;padding:16px;display:flex;flex-direction:column;gap:12px;box-sizing:border-box">
+<header style="display:flex;align-items:center;height:28px">
+<h1 style="margin:0;font-size:22px;font-weight:700;letter-spacing:-.02em">Settings</h1>
+</header>
+<div style="flex-grow:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:12px">
+
+<section class="card" style="padding:16px;display:flex;flex-direction:column;gap:12px">
+<span class="lbl">Background</span>
+<div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px">
+<button class="sw" aria-pressed="true" style="border:2px solid #FF453A"><div class="cf" style="height:96px;width:100%;border-radius:9px;position:relative;overflow:hidden"></div><span style="font-size:13px;font-weight:600;padding:0 4px 2px">Carbon twill</span></button>
+<button class="sw" aria-pressed="false" style="border:2px solid rgba(255,255,255,.08)"><div class="bg-forged" style="height:96px;width:100%;border-radius:9px;position:relative;overflow:hidden"><svg width="100%" height="96" aria-hidden="true" style="position:absolute;inset:0"><filter id="fgSw" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency="0.075" numOctaves="2" seed="11"></feTurbulence><feColorMatrix type="matrix" values="0 0 0 0 0.24  0 0 0 0 0.24  0 0 0 0 0.25  6 0 0 0 -2.7"></feColorMatrix></filter><rect width="100%" height="96" filter="url(#fgSw)"></rect></svg></div><span style="font-size:13px;font-weight:600;padding:0 4px 2px">Forged carbon</span></button>
+<button class="sw" aria-pressed="false" style="border:2px solid rgba(255,255,255,.08)"><div class="bg-brush" style="height:96px;width:100%;border-radius:9px;position:relative;overflow:hidden"></div><span style="font-size:13px;font-weight:600;padding:0 4px 2px">Brushed graphite</span></button>
+<button class="sw" aria-pressed="false" style="border:2px solid rgba(255,255,255,.08)"><div class="bg-black" style="height:96px;width:100%;border-radius:9px;position:relative;overflow:hidden"></div><span style="font-size:13px;font-weight:600;padding:0 4px 2px">Pure black</span></button>
+</div>
+</section>
+
+<section class="card" style="display:flex;flex-direction:column;overflow:hidden">
+<div style="padding:16px 16px 12px;display:flex;flex-direction:column;gap:12px">
+<span class="lbl">Accent</span>
+<div style="display:flex;gap:12px">
+<button aria-label="Red" aria-pressed="true" style="width:44px;height:44px;border-radius:50%;border:3px solid #fff;background:#FF453A;cursor:pointer"></button>
+<button aria-label="Orange" aria-pressed="false" style="width:44px;height:44px;border-radius:50%;border:3px solid transparent;background:#FF9F0A;cursor:pointer"></button>
+<button aria-label="Blue" aria-pressed="false" style="width:44px;height:44px;border-radius:50%;border:3px solid transparent;background:#0A84FF;cursor:pointer"></button>
+<button aria-label="Purple" aria-pressed="false" style="width:44px;height:44px;border-radius:50%;border:3px solid transparent;background:#BF5AF2;cursor:pointer"></button>
+<button aria-label="White" aria-pressed="false" style="width:44px;height:44px;border-radius:50%;border:3px solid transparent;background:#F2F2F7;cursor:pointer"></button>
+</div>
+</div>
+<div class="set"><span>Units</span><span style="color:#98989F">°F · psi · mph</span></div>
+<div class="set"><span>Open on</span><span style="color:#98989F">Dashboard</span></div>
+<div class="set"><span>Shift light</span><span style="color:#98989F">6,400 rpm</span></div>
+<div class="set"><span>Needle sweep on open</span><span style="width:46px;height:28px;border-radius:14px;background:#FF453A;position:relative;display:inline-block"><span style="position:absolute;right:2px;top:2px;width:24px;height:24px;border-radius:50%;background:#fff"></span></span></div>
+<div class="set"><span>Dim with headlights</span><span style="width:46px;height:28px;border-radius:14px;background:#FF453A;position:relative;display:inline-block"><span style="position:absolute;right:2px;top:2px;width:24px;height:24px;border-radius:50%;background:#fff"></span></span></div>
+</section>
+
+</div>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=800">
+<title>Performance timer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}
+.cf{background-color:#111;background-image:linear-gradient(27deg,#0b0b0b 5px,transparent 5px),linear-gradient(207deg,#0b0b0b 5px,transparent 5px),linear-gradient(27deg,#1d1d1d 5px,transparent 5px),linear-gradient(207deg,#1d1d1d 5px,transparent 5px),linear-gradient(90deg,#161616 10px,transparent 10px),linear-gradient(#181818 25%,#131313 25%,#131313 50%,transparent 50%,transparent 75%,#202020 75%,#202020);background-size:20px 20px;background-position:0 5px,10px 0,0 10px,10px 5px,0 0,0 0}
+.sheen{position:absolute;inset:0;pointer-events:none;background:radial-gradient(90% 70% at 25% -10%,rgba(255,255,255,.09),transparent 60%),radial-gradient(120% 90% at 50% 125%,rgba(0,0,0,.7),transparent 60%)}
+.card{background:rgba(22,22,25,.74);border:1px solid rgba(255,255,255,.08);border-radius:20px;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:inset 0 1px 0 rgba(255,255,255,.06);box-sizing:border-box;position:relative}
+.lbl{font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:#98989F}
+.num{font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.rail a{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;color:#8E8E93}
+.rail a.on{background:rgba(255,255,255,.13);color:#fff}
+.seg{font:600 12px Inter,sans-serif;color:#98989F;background:transparent;border:0;border-radius:8px;padding:6px 12px}
+.run{display:flex;align-items:center;justify-content:space-between;height:44px;padding:0 16px;border-top:1px solid rgba(255,255,255,.07)}
+</style>
+<style>html,body{background:#000}</style>
+</head>
+<body>
+<div class="cf" style="width:800px;height:480px;position:relative;overflow:hidden;display:flex;font-family:Inter,system-ui,sans-serif;color:#fff">
+<div class="sheen"></div>
+<nav class="rail" aria-label="App sections" style="width:76px;flex-shrink:0;display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 0;background:rgba(0,0,0,.55);border-right:1px solid rgba(255,255,255,.06);position:relative;box-sizing:border-box">
+<a href="home.html" aria-label="Home"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"></rect><rect x="14" y="3" width="7" height="7" rx="2"></rect><rect x="3" y="14" width="7" height="7" rx="2"></rect><rect x="14" y="14" width="7" height="7" rx="2"></rect></svg></a>
+<a href="engine.html" aria-label="Engine gauges"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17a8 8 0 1 1 16 0"></path><path d="M12 17l4-5"></path></svg></a>
+<a href="race-hud.html" aria-label="Race HUD"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"></path></svg></a>
+<a href="chassis.html" aria-label="Chassis and G-force"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="4"></circle><path d="M12 3v18M3 12h18"></path></svg></a>
+<a href="vehicle.html" aria-label="Tires and health"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="3"></circle><path d="M12 3v6M12 15v6M3 12h6M15 12h6"></path></svg></a>
+<a class="on" href="timer.html" aria-label="Performance timer"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"></circle><path d="M12 9v4l3 2M9 2h6"></path></svg></a>
+<a href="explorer.html" aria-label="Data Explorer"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h8M4 18h5"></path><circle cx="16.5" cy="15.5" r="3.5"></circle><path d="M19 18l2.5 2.5"></path></svg></a>
+<div style="flex-grow:1"></div>
+<a href="settings.html" aria-label="Settings"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"></path><circle cx="15" cy="7" r="2"></circle><circle cx="9" cy="17" r="2"></circle></svg></a>
+</nav>
+<main style="flex-grow:1;min-width:0;position:relative;padding:16px;display:flex;flex-direction:column;gap:12px;box-sizing:border-box">
+<header style="display:flex;align-items:center;justify-content:space-between;height:28px">
+<h1 style="margin:0;font-size:22px;font-weight:700;letter-spacing:-.02em">Timer</h1>
+<div role="group" aria-label="Timer mode" style="display:flex;padding:3px;border-radius:10px;background:rgba(255,255,255,.08)">
+<button class="seg" style="color:#fff;background:rgba(255,255,255,.18)">0–60</button>
+<button class="seg">60–130</button>
+<button class="seg">¼ mile</button>
+<button class="seg">Lap</button>
+</div>
+</header>
+<div style="flex-grow:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:12px">
+
+<section class="card" style="padding:18px;display:flex;flex-direction:column">
+<div style="display:flex;justify-content:space-between;align-items:center">
+<span style="font-size:12px;font-weight:600;padding:5px 11px;border-radius:999px;background:rgba(48,209,88,.15);color:#4ADE80;display:flex;align-items:center;gap:6px"><span style="width:7px;height:7px;border-radius:50%;background:#30D158"></span>Armed · starts on roll-out</span>
+<span class="lbl">0 mph</span>
+</div>
+<div style="display:flex;align-items:baseline;justify-content:center;gap:8px;margin-top:22px">
+<span class="num" style="font-size:112px;font-weight:300;line-height:1;letter-spacing:-.04em">4.21</span>
+<span style="font-size:24px;font-weight:500;color:#98989F">s</span>
+</div>
+<p style="margin:4px 0 0;text-align:center;font-size:13px;color:#98989F">Last run · 0–60 mph · 1-ft roll-out</p>
+<svg width="100%" height="96" viewBox="0 0 400 96" preserveAspectRatio="none" role="img" aria-label="Speed rising from 0 to 60 mph over 4.2 seconds" style="margin-top:auto">
+<path d="M0 95 L400 95" stroke="rgba(255,255,255,.1)"></path>
+<path d="M0 95 C40 90 70 70 110 52 C150 36 190 28 240 20 C290 13 340 8 400 4 L400 95 Z" fill="#FF453A" fill-opacity=".14"></path>
+<path d="M0 95 C40 90 70 70 110 52 C150 36 190 28 240 20 C290 13 340 8 400 4" fill="none" stroke="#FF453A" stroke-width="2.5"></path>
+<path d="M112 95v-42M216 95v-72" stroke="rgba(255,255,255,.25)" stroke-dasharray="3 4"></path>
+<text x="118" y="88" fill="#98989F" font-size="11" font-family="Inter,sans-serif">2→3 shift</text>
+<text x="222" y="88" fill="#98989F" font-size="11" font-family="Inter,sans-serif">3→4 shift</text>
+</svg>
+</section>
+
+<section class="card" style="display:flex;flex-direction:column;overflow:hidden">
+<div style="display:flex;justify-content:space-between;align-items:center;padding:14px 16px 10px"><span class="lbl">Recent runs</span><span class="lbl" style="color:#FF453A">Best 4.18</span></div>
+<div class="run"><span style="font-size:14px;color:#98989F">Today 6:42 PM</span><span class="num" style="font-size:17px;font-weight:600">4.21 s</span></div>
+<div class="run"><span style="font-size:14px;color:#98989F">Today 6:38 PM</span><span class="num" style="font-size:17px;font-weight:600">4.33 s</span></div>
+<div class="run"><span style="font-size:14px;color:#98989F">Dec 9 · 52°F</span><span class="num" style="font-size:17px;font-weight:600;color:#FF453A">4.18 s</span></div>
+<div class="run"><span style="font-size:14px;color:#98989F">Dec 9 · 52°F</span><span class="num" style="font-size:17px;font-weight:600">4.40 s</span></div>
+<div class="run"><span style="font-size:14px;color:#98989F">Dec 2 · 61°F</span><span class="num" style="font-size:17px;font-weight:600">4.52 s</span></div>
+<p style="margin:auto 16px 14px;font-size:11px;color:#8E8E93;line-height:1.4">Timed runs are for a closed course only. Times use wheel speed from the car.</p>
+</section>
+
+</div>
+</main>
+</div>
+</body>
+</html>

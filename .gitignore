@@ -1,0 +1,22 @@
+# Android / Gradle
+.gradle/
+build/
+local.properties
+*.iml
+.idea/
+captures/
+.externalNativeBuild/
+.cxx/
+*.apk
+*.aab
+*.epk
+*.keystore
+*.jks
+
+# OS
+.DS_Store
+Thumbs.db
+
+# CAN recordings (may contain the VIN)
+recordings/
+*.canlog

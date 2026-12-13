@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=800">
+<title>Race HUD</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}
+.cf{background-color:#111;background-image:linear-gradient(27deg,#0b0b0b 5px,transparent 5px),linear-gradient(207deg,#0b0b0b 5px,transparent 5px),linear-gradient(27deg,#1d1d1d 5px,transparent 5px),linear-gradient(207deg,#1d1d1d 5px,transparent 5px),linear-gradient(90deg,#161616 10px,transparent 10px),linear-gradient(#181818 25%,#131313 25%,#131313 50%,transparent 50%,transparent 75%,#202020 75%,#202020);background-size:20px 20px;background-position:0 5px,10px 0,0 10px,10px 5px,0 0,0 0}
+.sheen{position:absolute;inset:0;pointer-events:none;background:radial-gradient(90% 70% at 25% -10%,rgba(255,255,255,.09),transparent 60%),radial-gradient(120% 90% at 50% 125%,rgba(0,0,0,.7),transparent 60%)}
+.card{background:rgba(22,22,25,.74);border:1px solid rgba(255,255,255,.08);border-radius:20px;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:inset 0 1px 0 rgba(255,255,255,.06);box-sizing:border-box;position:relative}
+.lbl{font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:#98989F}
+.num{font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.rail a{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;color:#8E8E93}
+.rail a.on{background:rgba(255,255,255,.13);color:#fff}
+.seg{flex:1;height:20px;border-radius:6px;background:rgba(255,255,255,.08)}
+</style>
+<style>html,body{background:#000}</style>
+</head>
+<body>
+<div class="cf" style="width:800px;height:480px;position:relative;overflow:hidden;display:flex;font-family:Inter,system-ui,sans-serif;color:#fff">
+<div class="sheen"></div>
+<nav class="rail" aria-label="App sections" style="width:76px;flex-shrink:0;display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 0;background:rgba(0,0,0,.55);border-right:1px solid rgba(255,255,255,.06);position:relative;box-sizing:border-box">
+<a href="home.html" aria-label="Home"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"></rect><rect x="14" y="3" width="7" height="7" rx="2"></rect><rect x="3" y="14" width="7" height="7" rx="2"></rect><rect x="14" y="14" width="7" height="7" rx="2"></rect></svg></a>
+<a href="engine.html" aria-label="Engine gauges"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17a8 8 0 1 1 16 0"></path><path d="M12 17l4-5"></path></svg></a>
+<a class="on" href="race-hud.html" aria-label="Race HUD"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"></path></svg></a>
+<a href="chassis.html" aria-label="Chassis and G-force"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="4"></circle><path d="M12 3v18M3 12h18"></path></svg></a>
+<a href="vehicle.html" aria-label="Tires and health"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="3"></circle><path d="M12 3v6M12 15v6M3 12h6M15 12h6"></path></svg></a>
+<a href="timer.html" aria-label="Performance timer"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"></circle><path d="M12 9v4l3 2M9 2h6"></path></svg></a>
+<a href="explorer.html" aria-label="Data Explorer"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h8M4 18h5"></path><circle cx="16.5" cy="15.5" r="3.5"></circle><path d="M19 18l2.5 2.5"></path></svg></a>
+<div style="flex-grow:1"></div>
+<a href="settings.html" aria-label="Settings"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"></path><circle cx="15" cy="7" r="2"></circle><circle cx="9" cy="17" r="2"></circle></svg></a>
+</nav>
+<main style="flex-grow:1;min-width:0;position:relative;padding:16px;display:flex;flex-direction:column;gap:12px;box-sizing:border-box">
+<div aria-label="Shift lights, 10 of 15 lit" role="img" style="display:flex;gap:5px">
+<div class="seg" style="background:#30D158"></div><div class="seg" style="background:#30D158"></div><div class="seg" style="background:#30D158"></div><div class="seg" style="background:#30D158"></div><div class="seg" style="background:#30D158"></div><div class="seg" style="background:#30D158"></div><div class="seg" style="background:#FFD60A"></div><div class="seg" style="background:#FFD60A"></div><div class="seg" style="background:#FFD60A"></div><div class="seg" style="background:#FF9F0A"></div><div class="seg"></div><div class="seg"></div><div class="seg"></div><div class="seg"></div><div class="seg"></div>
+</div>
+
+<section class="card" style="flex-grow:1;min-height:0;display:grid;grid-template-columns:1fr 1.1fr 1fr;align-items:center;padding:0 20px">
+<div style="display:flex;flex-direction:column;align-items:center">
+<span class="lbl">Speed</span>
+<span class="num" style="font-size:84px;font-weight:700;line-height:1;margin-top:8px">62</span>
+<span class="lbl" style="margin-top:6px">mph</span>
+</div>
+<div style="display:flex;flex-direction:column;align-items:center">
+<span style="font-size:12px;font-weight:700;padding:5px 12px;border-radius:999px;background:#FF453A;color:#fff;letter-spacing:.04em">MANUAL</span>
+<span class="num" style="font-size:210px;font-weight:800;line-height:.82;margin-top:14px;color:#fff">3</span>
+</div>
+<div style="display:flex;flex-direction:column;align-items:center">
+<span class="lbl">RPM</span>
+<span class="num" style="font-size:84px;font-weight:700;line-height:1;margin-top:8px;color:#FF9F0A">4250</span>
+<span class="lbl" style="margin-top:6px">Shift at 6,400</span>
+</div>
+</section>
+
+<div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;height:76px">
+<div class="card" style="padding:12px 14px;display:flex;flex-direction:column;justify-content:space-between"><span class="lbl">Boost</span><span class="num" style="font-size:24px;font-weight:700">14.2 <span style="font-size:12px;color:#98989F">psi</span></span></div>
+<div class="card" style="padding:12px 14px;display:flex;flex-direction:column;justify-content:space-between"><span class="lbl">Oil</span><span class="num" style="font-size:24px;font-weight:700">212 <span style="font-size:12px;color:#98989F">°F</span></span></div>
+<div class="card" style="padding:12px 14px;display:flex;flex-direction:column;justify-content:space-between"><span class="lbl">Coolant</span><span class="num" style="font-size:24px;font-weight:700">194 <span style="font-size:12px;color:#98989F">°F</span></span></div>
+<div class="card" style="padding:12px 14px;display:flex;flex-direction:column;justify-content:space-between"><span class="lbl">Throttle</span><div style="height:10px;border-radius:5px;background:rgba(255,255,255,.1);margin-bottom:6px"><div style="width:78%;height:10px;border-radius:5px;background:#fff"></div></div></div>
+</div>
+</main>
+</div>
+</body>
+</html>

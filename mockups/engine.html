@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=800">
+<title>Engine gauges</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit;text-decoration:none}
+.cf{background-color:#111;background-image:linear-gradient(27deg,#0b0b0b 5px,transparent 5px),linear-gradient(207deg,#0b0b0b 5px,transparent 5px),linear-gradient(27deg,#1d1d1d 5px,transparent 5px),linear-gradient(207deg,#1d1d1d 5px,transparent 5px),linear-gradient(90deg,#161616 10px,transparent 10px),linear-gradient(#181818 25%,#131313 25%,#131313 50%,transparent 50%,transparent 75%,#202020 75%,#202020);background-size:20px 20px;background-position:0 5px,10px 0,0 10px,10px 5px,0 0,0 0}
+.sheen{position:absolute;inset:0;pointer-events:none;background:radial-gradient(90% 70% at 25% -10%,rgba(255,255,255,.09),transparent 60%),radial-gradient(120% 90% at 50% 125%,rgba(0,0,0,.7),transparent 60%)}
+.card{background:rgba(22,22,25,.74);border:1px solid rgba(255,255,255,.08);border-radius:20px;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:inset 0 1px 0 rgba(255,255,255,.06);box-sizing:border-box;position:relative}
+.lbl{font-size:11px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:#98989F}
+.num{font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.rail a{width:48px;height:48px;border-radius:14px;display:flex;align-items:center;justify-content:center;color:#8E8E93}
+.rail a.on{background:rgba(255,255,255,.13);color:#fff}
+</style>
+<style>html,body{background:#000}</style>
+</head>
+<body>
+<div class="cf" style="width:800px;height:480px;position:relative;overflow:hidden;display:flex;font-family:Inter,system-ui,sans-serif;color:#fff">
+<div class="sheen"></div>
+<nav class="rail" aria-label="App sections" style="width:76px;flex-shrink:0;display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 0;background:rgba(0,0,0,.55);border-right:1px solid rgba(255,255,255,.06);position:relative;box-sizing:border-box">
+<a href="home.html" aria-label="Home"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"></rect><rect x="14" y="3" width="7" height="7" rx="2"></rect><rect x="3" y="14" width="7" height="7" rx="2"></rect><rect x="14" y="14" width="7" height="7" rx="2"></rect></svg></a>
+<a class="on" href="engine.html" aria-label="Engine gauges"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 17a8 8 0 1 1 16 0"></path><path d="M12 17l4-5"></path></svg></a>
+<a href="race-hud.html" aria-label="Race HUD"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"></path></svg></a>
+<a href="chassis.html" aria-label="Chassis and G-force"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="4"></circle><path d="M12 3v18M3 12h18"></path></svg></a>
+<a href="vehicle.html" aria-label="Tires and health"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><circle cx="12" cy="12" r="3"></circle><path d="M12 3v6M12 15v6M3 12h6M15 12h6"></path></svg></a>
+<a href="timer.html" aria-label="Performance timer"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13" r="8"></circle><path d="M12 9v4l3 2M9 2h6"></path></svg></a>
+<a href="explorer.html" aria-label="Data Explorer"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 12h8M4 18h5"></path><circle cx="16.5" cy="15.5" r="3.5"></circle><path d="M19 18l2.5 2.5"></path></svg></a>
+<div style="flex-grow:1"></div>
+<a href="settings.html" aria-label="Settings"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"></path><circle cx="15" cy="7" r="2"></circle><circle cx="9" cy="17" r="2"></circle></svg></a>
+</nav>
+<main style="flex-grow:1;min-width:0;position:relative;padding:16px;display:flex;flex-direction:column;gap:12px;box-sizing:border-box">
+<header style="display:flex;align-items:center;justify-content:space-between;height:28px">
+<h1 style="margin:0;font-size:22px;font-weight:700;letter-spacing:-.02em">Engine</h1>
+<div role="group" aria-label="Units" style="display:flex;padding:3px;border-radius:10px;background:rgba(255,255,255,.08)">
+<button style="font:600 12px Inter,sans-serif;color:#fff;background:rgba(255,255,255,.18);border:0;border-radius:8px;padding:5px 12px">°F · psi</button>
+<button style="font:600 12px Inter,sans-serif;color:#98989F;background:transparent;border:0;border-radius:8px;padding:5px 12px">°C · bar</button>
+</div>
+</header>
+
+<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;height:250px">
+<section class="card" style="padding:16px;display:flex;flex-direction:column;align-items:center">
+<div style="display:flex;justify-content:space-between;width:100%"><span class="lbl">Boost</span><span class="lbl">psi</span></div>
+<div style="position:relative;width:170px;height:170px;margin-top:6px">
+<svg width="170" height="170" viewBox="0 0 170 170" aria-hidden="true"><circle cx="85" cy="85" r="80" fill="none" stroke="#FF453A" stroke-width="3" stroke-linecap="butt" stroke-dasharray="0 320.4 56.6 1000" transform="rotate(135 85 85)"></circle><circle cx="85" cy="85" r="68" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="13" stroke-linecap="round" stroke-dasharray="320.4 427.3" transform="rotate(135 85 85)"></circle><circle cx="85" cy="85" r="68" fill="none" stroke="#FF453A" stroke-width="13" stroke-linecap="round" stroke-dasharray="252.8 427.3" transform="rotate(135 85 85)"></circle></svg>
+<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center"><span class="num" style="font-size:44px;font-weight:700;line-height:1">14.2</span></div>
+</div>
+<div style="display:flex;justify-content:space-between;width:100%;margin-top:auto"><span class="lbl">Min −12.8</span><span class="lbl" style="color:#FF7A70">Max 18.6</span></div>
+</section>
+
+<section class="card" style="padding:16px;display:flex;flex-direction:column;align-items:center">
+<div style="display:flex;justify-content:space-between;width:100%"><span class="lbl">Oil temp</span><span class="lbl">°F</span></div>
+<div style="position:relative;width:170px;height:170px;margin-top:6px">
+<svg width="170" height="170" viewBox="0 0 170 170" aria-hidden="true"><circle cx="85" cy="85" r="80" fill="none" stroke="#FF453A" stroke-width="3" stroke-linecap="butt" stroke-dasharray="0 320.4 56.6 1000" transform="rotate(135 85 85)"></circle><circle cx="85" cy="85" r="68" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="13" stroke-linecap="round" stroke-dasharray="320.4 427.3" transform="rotate(135 85 85)"></circle><circle cx="85" cy="85" r="68" fill="none" stroke="#FF9F0A" stroke-width="13" stroke-linecap="round" stroke-dasharray="179.4 427.3" transform="rotate(135 85 85)"></circle></svg>
+<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center"><span class="num" style="font-size:44px;font-weight:700;line-height:1">212</span></div>
+</div>
+<div style="display:flex;justify-content:space-between;width:100%;margin-top:auto"><span class="lbl">Min 98</span><span class="lbl">Max 231</span></div>
+</section>
+
+<section class="card" style="padding:16px;display:flex;flex-direction:column;align-items:center">
+<div style="display:flex;justify-content:space-between;width:100%"><span class="lbl">Coolant</span><span class="lbl">°F</span></div>
+<div style="position:relative;width:170px;height:170px;margin-top:6px">
+<svg width="170" height="170" viewBox="0 0 170 170" aria-hidden="true"><circle cx="85" cy="85" r="80" fill="none" stroke="#FF453A" stroke-width="3" stroke-linecap="butt" stroke-dasharray="0 320.4 56.6 1000" transform="rotate(135 85 85)"></circle><circle cx="85" cy="85" r="68" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="13" stroke-linecap="round" stroke-dasharray="320.4 427.3" transform="rotate(135 85 85)"></circle><circle cx="85" cy="85" r="68" fill="none" stroke="#64D2FF" stroke-width="13" stroke-linecap="round" stroke-dasharray="188.2 427.3" transform="rotate(135 85 85)"></circle></svg>
+<div style="position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center"><span class="num" style="font-size:44px;font-weight:700;line-height:1">194</span></div>
+</div>
+<div style="display:flex;justify-content:space-between;width:100%;margin-top:auto"><span class="lbl">Min 71</span><span class="lbl">Max 201</span></div>
+</section>
+</div>
+
+<div style="flex-grow:1;min-height:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px">
+<section class="card" style="padding:14px;display:flex;flex-direction:column;gap:4px">
+<span class="lbl">Intake air</span>
+<span class="num" style="font-size:28px;font-weight:700">88<span style="font-size:14px;color:#98989F;font-weight:600"> °F</span></span>
+<svg width="100%" height="40" viewBox="0 0 140 40" preserveAspectRatio="none" aria-hidden="true" style="margin-top:auto"><polyline points="0,30 15,28 30,29 45,24 60,22 75,25 90,18 105,20 120,15 140,17" fill="none" stroke="#64D2FF" stroke-width="2" stroke-linejoin="round"></polyline></svg>
+</section>
+<section class="card" style="padding:14px;display:flex;flex-direction:column;gap:4px">
+<span class="lbl">Oil pressure</span>
+<span class="num" style="font-size:28px;font-weight:700">58<span style="font-size:14px;color:#98989F;font-weight:600"> psi</span></span>
+<svg width="100%" height="40" viewBox="0 0 140 40" preserveAspectRatio="none" aria-hidden="true" style="margin-top:auto"><polyline points="0,26 15,22 30,14 45,12 60,18 75,10 90,9 105,16 120,12 140,11" fill="none" stroke="#FF9F0A" stroke-width="2" stroke-linejoin="round"></polyline></svg>
+</section>
+<section class="card" style="padding:14px;display:flex;flex-direction:column;gap:4px">
+<span class="lbl">Battery</span>
+<span class="num" style="font-size:28px;font-weight:700">14.3<span style="font-size:14px;color:#98989F;font-weight:600"> V</span></span>
+<svg width="100%" height="40" viewBox="0 0 140 40" preserveAspectRatio="none" aria-hidden="true" style="margin-top:auto"><polyline points="0,20 15,19 30,21 45,20 60,19 75,20 90,21 105,20 120,19 140,20" fill="none" stroke="#30D158" stroke-width="2" stroke-linejoin="round"></polyline></svg>
+</section>
+<section class="card" style="padding:14px;display:flex;flex-direction:column;gap:4px">
+<span class="lbl">Trans fluid</span>
+<span class="num" style="font-size:28px;font-weight:700">176<span style="font-size:14px;color:#98989F;font-weight:600"> °F</span></span>
+<svg width="100%" height="40" viewBox="0 0 140 40" preserveAspectRatio="none" aria-hidden="true" style="margin-top:auto"><polyline points="0,34 15,32 30,31 45,29 60,27 75,26 90,24 105,23 120,22 140,21" fill="none" stroke="#BF5AF2" stroke-width="2" stroke-linejoin="round"></polyline></svg>
+</section>
+</div>
+</main>
+</div>
+</body>
+</html>
