@@ -25,7 +25,7 @@ public final class SettingsScreen extends Screen {
         // backgrounds
         Draw.card(g, App.L, top, split, App.B);
         Draw.label(g, "Background", App.L + 16, top + 27, Draw.LABEL, Gfx.LEFT);
-        float gw = (split - App.L - 32 - 12) / 2, gh = 132;
+        float gw = (split - App.L - 32 - 12) / 2, gh = 112;
         for (int i = 0; i < 4; i++) {
             float l = App.L + 16 + (i % 2) * (gw + 12), t = top + 42 + (i / 2) * (gh + 12);
             boolean on = s.background == i;
@@ -35,12 +35,17 @@ public final class SettingsScreen extends Screen {
             g.strokeRoundRect(l + 1, t + 1, l + gw - 1, t + gh - 1, 14, 2, on ? a.accent() : 0x14FFFFFF);
             a.hit(ID_BG + i, l, t, l + gw, t + gh);
         }
-        g.text("Accent colour", App.L + 16, App.B - 60, Gfx.SEMIBOLD, 11, Draw.LABEL, Gfx.LEFT);
-        for (int i = 0; i < Settings.ACCENTS.length; i++) {
-            float cx = App.L + 16 + 22 + i * 54, cy = App.B - 28;
-            g.circle(cx, cy, 20, Settings.ACCENTS[i]);
-            if (s.accent == i) g.strokeCircle(cx, cy, 20, 3, Draw.WHITE);
-            a.hit(ID_ACCENT + i, cx - 26, cy - 26, cx + 26, cy + 26);
+        g.text("Accent colour", App.L + 16, App.B - 106, Gfx.SEMIBOLD, 11, Draw.LABEL, Gfx.LEFT);
+        g.text(Settings.ACCENT_NAMES[s.accent], split - 16, App.B - 106, Gfx.SEMIBOLD, 11, a.accent(), Gfx.RIGHT);
+        for (int k = 0; k < Settings.ACCENT_ORDER.length; k++) {
+            int i = Settings.ACCENT_ORDER[k];
+            float cx = App.L + 16 + 18 + (k % 5) * 50, cy = App.B - 80 + (k / 5) * 44;
+            g.circle(cx, cy, 17, Settings.ACCENTS[i]);
+            if (s.accent == i) {
+                g.strokeCircle(cx, cy, 17, 3, Draw.WHITE);
+                g.strokeCircle(cx, cy, 14.5f, 2, 0xFF111113);
+            }
+            a.hit(ID_ACCENT + i, cx - 25, cy - 22, cx + 25, cy + 22);
         }
 
         // options list

@@ -28,6 +28,12 @@ public final class Draw {
         return (al << 24) | (color & 0xFFFFFF);
     }
 
+    /** Text colour for use on top of a filled colour: near-black on light colours, white on dark. */
+    public static int onColor(int bg) {
+        float lum = 0.2126f * ((bg >> 16) & 255) + 0.7152f * ((bg >> 8) & 255) + 0.0722f * (bg & 255);
+        return lum > 150 ? 0xFF111113 : WHITE;
+    }
+
     public static int mix(int c1, int c2, float t) {
         int a = lerp(c1 >>> 24, c2 >>> 24, t), r = lerp((c1 >> 16) & 255, (c2 >> 16) & 255, t);
         int g = lerp((c1 >> 8) & 255, (c2 >> 8) & 255, t), b = lerp(c1 & 255, c2 & 255, t);
@@ -198,6 +204,7 @@ public final class Draw {
     public static void toggle(Gfx g, float x, float y, boolean on, int accent) {
         g.roundRect(x, y, x + 46, y + 28, 14, on ? accent : 0x33FFFFFF);
         g.circle(on ? x + 32 : x + 14, y + 14, 12, WHITE);
+        g.strokeCircle(on ? x + 32 : x + 14, y + 14, 12, 1, 0x26000000);   // keeps the knob visible on light accents
     }
 
     // ---- icons (24 x 24 grid, 2 px strokes) ----

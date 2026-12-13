@@ -127,7 +127,7 @@ public final class ExplorerScreen extends Screen {
         boolean isHero = a.s.heroType == t;
         float bt = App.B - 58;
         g.roundRect(x, bt, r, bt + 44, 12, isHero ? 0x24FFFFFF : a.accent());
-        g.text(isHero ? "Back to power on Home" : "Show on Home", (x + r) / 2, bt + 27, Gfx.SEMIBOLD, 14, Draw.WHITE, Gfx.CENTER);
+        g.text(isHero ? "Back to power on Home" : "Show on Home", (x + r) / 2, bt + 27, Gfx.SEMIBOLD, 14, isHero ? Draw.WHITE : Draw.onColor(a.accent()), Gfx.CENTER);
         a.hit(ID_HOME, x, bt, r, bt + 44);
     }
 

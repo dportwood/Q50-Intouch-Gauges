@@ -4,8 +4,13 @@ package com.q50intouch.gauges.core;
 public final class Settings {
     public static final int BG_TWILL = 0, BG_FORGED = 1, BG_BRUSHED = 2, BG_BLACK = 3;
     public static final String[] BG_NAMES = {"Carbon twill", "Forged carbon", "Brushed graphite", "Pure black"};
-    public static final int[] ACCENTS = {0xFFFF453A, 0xFFFF9F0A, 0xFF0A84FF, 0xFFBF5AF2, 0xFFF2F2F7};
-    public static final String[] ACCENT_NAMES = {"Red", "Orange", "Blue", "Purple", "White"};
+    /** Accent colours. New ones are appended so saved choices keep their meaning. */
+    public static final int[] ACCENTS = {0xFFFF453A, 0xFFFF9F0A, 0xFF0A84FF, 0xFFBF5AF2, 0xFFF2F2F7,
+            0xFFFFD60A, 0xFF30D158, 0xFF40C8E0, 0xFF5E5CE6, 0xFFFF375F};
+    public static final String[] ACCENT_NAMES = {"Red", "Orange", "Blue", "Purple", "White",
+            "Yellow", "Green", "Teal", "Indigo", "Pink"};
+    /** Order shown in Settings: a rainbow, then white. */
+    public static final int[] ACCENT_ORDER = {0, 1, 5, 6, 7, 2, 8, 3, 9, 4};
 
     /** Engines: gauge full-scale power (kW) and torque (Nm), redline, default shift point. */
     public static final int ENGINE_VQ37 = 0, ENGINE_VR30 = 1, ENGINE_20T = 2;

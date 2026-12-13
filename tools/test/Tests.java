@@ -277,6 +277,10 @@ public final class Tests {
         check("units toggle", app.s.metric);
         tap(app, gfx, 330, 56 + 42 + 60, t += 33);
         check("background forged", app.s.background == 1);
+        tap(app, gfx, 92 + 16 + 18 + 100, 480 - 16 - 80, t += 33);
+        check("accent yellow from second-row picker", app.s.accent == 5);
+        check("dark text on yellow", com.q50intouch.gauges.core.Draw.onColor(0xFFFFD60A) != 0xFFFFFFFF);
+        check("white text on red", com.q50intouch.gauges.core.Draw.onColor(0xFFFF453A) == 0xFFFFFFFF);
         // live data turns the demo off
         app.v.setLive(Sig.RPM, 800, t);
         app.frame(gfx, t += 33);

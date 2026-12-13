@@ -58,7 +58,8 @@ Q50 Probe on this project's car (Android 2.3.7.0913, build 20141111, 800 × 480 
 - **No Bluetooth** for apps (feature no, adapter none), so an OBD adapter can't be used, and ethanol content can't reach this head unit any other way.
 - The install worked: App Garage accepted our `.epk` and granted `IVI_CAN_READ`.
 
-Still to confirm: whether the odometer (43, 179,156.94) and distance to empty (18, 399.4) are in km or miles.
+- **Odometer and range are in km**, even on a US car: odometer 179,156.94 km matches the car's 111k miles (111,322 mi), and range 399.4 km is about 248 mi.
+- **An EcuTek Bluetooth dongle on the OBD port doesn't help.** The head unit has no Bluetooth for apps, and the dongle doesn't add to the signals the head unit receives.
 
 ## Not available
 

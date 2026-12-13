@@ -47,7 +47,7 @@ public final class HudScreen extends Screen {
         float gearRaw = v.get(Sig.GEAR);
         String gear = Float.isNaN(gearRaw) ? "–" : Sig.gearLabel(gearRaw);
         String mode = Float.isNaN(gearRaw) ? null : (Sig.isManual(gearRaw) ? "MANUAL" : "AUTO");
-        if (mode != null) Draw.pill(g, mode, x2, mid - 112, Draw.WHITE, a.accent(), false, Gfx.CENTER);
+        if (mode != null) Draw.pill(g, mode, x2, mid - 112, Draw.onColor(a.accent()), a.accent(), false, Gfx.CENTER);
         Draw.num(g, gear, x2, mid + 76, Gfx.XBOLD, 210, Draw.WHITE, Gfx.CENTER);
 
         float shownRpm = a.smooth("hud.rpm", rpm);
