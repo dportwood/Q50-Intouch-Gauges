@@ -76,10 +76,49 @@ public final class HomeScreen extends Screen {
         }
     }
 
+    /**
+     * HP and torque meter, Apple Activity style: outer ring horsepower, inner ring torque,
+     * both scaled to the selected engine. Calculated from torque x rpm when the car does
+     * not send power itself.
+     */
+    private void powerTorque(App a, Gfx g, float l, float t, float r, float b) {
+        Vehicle v = a.v;
+        Units u = a.u;
+        Settings s = a.s;
+        float hp = a.smooth("home.hp", u.power(v.powerKw()));
+        float tq = a.smooth("home.tq", u.torque(v.torqueNm()));
+        float hpMax = u.power(s.maxKw()), tqMax = u.torque(s.maxNm());
+        int tqColor = Draw.ORANGE;
+        float cx = (l + r) / 2, cy = t + 150;
+
+        Draw.card(g, l, t, r, b);
+        Draw.label(g, "Power · Torque", l + 18, t + 29, Draw.LABEL, Gfx.LEFT);
+        if (v.powerCalculated()) Draw.label(g, "Calculated", r - 18, t + 29, Draw.DIM, Gfx.RIGHT);
+        Draw.ring(g, cx, cy, 90, 13, a.gauge(hp / hpMax), a.accent(), Float.NaN);
+        Draw.ring(g, cx, cy, 68, 11, a.gauge(tq / tqMax), tqColor, Float.NaN);
+        Draw.num(g, Units.fmt(hp, 0), cx, cy + 8, Gfx.BOLD, 46, Draw.WHITE, Gfx.CENTER);
+        Draw.label(g, u.powerUnit(), cx, cy + 28, a.accent(), Gfx.CENTER);
+        Draw.num(g, Units.fmt(tq, 0), cx - 4, cy + 76, Gfx.BOLD, 18, tqColor, Gfx.RIGHT);
+        Draw.label(g, u.torqueUnit(), cx + 2, cy + 76, Draw.LABEL, Gfx.LEFT);
+
+        // peaks and throttle
+        float pk = u.power(v.peakPowerKw), pt = u.torque(v.peakTorqueNm);
+        float y1 = b - 112;
+        Draw.label(g, "Peak power", l + 18, y1, Draw.LABEL, Gfx.LEFT);
+        Draw.num(g, (v.peakPowerKw > 0 ? Units.fmt(pk, 0) : "–") + " " + u.powerUnit(), r - 18, y1, Gfx.SEMIBOLD, 13, a.accent(), Gfx.RIGHT);
+        Draw.label(g, "Peak torque", l + 18, y1 + 24, Draw.LABEL, Gfx.LEFT);
+        Draw.num(g, (v.peakTorqueNm > 0 ? Units.fmt(pt, 0) : "–") + " " + u.torqueUnit(), r - 18, y1 + 24, Gfx.SEMIBOLD, 13, tqColor, Gfx.RIGHT);
+        float thr = a.smooth("home.thr", v.throttlePct());
+        Draw.label(g, "Throttle", l + 18, b - 40, Draw.LABEL, Gfx.LEFT);
+        Draw.num(g, Units.fmt(thr, 0) + "%", r - 18, b - 40, Gfx.SEMIBOLD, 13, Draw.WHITE, Gfx.RIGHT);
+        Draw.bar(g, l + 18, b - 28, r - 18, b - 20, thr / 100f, Draw.WHITE);
+    }
+
     private void hero(App a, Gfx g, float l, float t, float r, float b) {
         Vehicle v = a.v;
         Units u = a.u;
         Settings s = a.s;
+        if (!(s.heroType >= 0 && v.declared[s.heroType])) { powerTorque(a, g, l, t, r, b); return; }
         String label, unit;
         float value, lo, hi, peak;
         int dec = 0;

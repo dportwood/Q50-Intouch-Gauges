@@ -11,7 +11,7 @@ import com.q50intouch.gauges.core.Units;
 /** Settings: background, accent colour, units, shift light, tire target and behaviour toggles. */
 public final class SettingsScreen extends Screen {
     private static final int ID_BG = 900, ID_ACCENT = 910, ID_UNITS = 920, ID_SHIFT_DOWN = 921, ID_SHIFT_UP = 922,
-            ID_TIRE_DOWN = 923, ID_TIRE_UP = 924, ID_SWEEP = 925, ID_DIM = 926, ID_DEMO = 927;
+            ID_TIRE_DOWN = 923, ID_TIRE_UP = 924, ID_SWEEP = 925, ID_DIM = 926, ID_DEMO = 927, ID_ENGINE = 930;
 
     public String title() { return "Settings"; }
     public int icon() { return Draw.IC_SETTINGS; }
@@ -46,25 +46,26 @@ public final class SettingsScreen extends Screen {
         // options list
         float l = split + 12, r = App.R;
         Draw.card(g, l, top, r, App.B);
-        float y = top, rowH = 58;
+        float y = top, rowH = 55;
+        // engine: sets gauge ranges and the default shift point
+        rowLabel(g, l, y, "Engine", Settings.ENGINE_LONG[s.engine]);
+        engineSeg(a, g, r - 16, y + 13, s.engine);
+        y += rowH; divider(g, l, r, y);
         // units
         rowLabel(g, l, y, "Units", s.metric ? "Metric" : "Imperial");
-        seg(a, g, r - 16, y + 15, s.metric);
+        seg(a, g, r - 16, y + 13, s.metric);
         y += rowH; divider(g, l, r, y);
         rowLabel(g, l, y, "Shift light", Units.group(s.shiftRpm) + " rpm");
-        stepper(a, g, r - 16, y + 13, ID_SHIFT_DOWN, ID_SHIFT_UP);
+        stepper(a, g, r - 16, y + 12, ID_SHIFT_DOWN, ID_SHIFT_UP);
         y += rowH; divider(g, l, r, y);
         rowLabel(g, l, y, "Tire target", Units.fmt(a.u.tire(s.tireTargetPsi()), s.metric ? 2 : 1) + " " + a.u.tireUnit());
-        stepper(a, g, r - 16, y + 13, ID_TIRE_DOWN, ID_TIRE_UP);
+        stepper(a, g, r - 16, y + 12, ID_TIRE_DOWN, ID_TIRE_UP);
         y += rowH; divider(g, l, r, y);
         toggleRow(a, g, l, r, y, "Needle sweep on open", s.sweep, ID_SWEEP);
         y += rowH; divider(g, l, r, y);
         toggleRow(a, g, l, r, y, "Dim with dash lighting", s.dimAtNight, ID_DIM);
         y += rowH; divider(g, l, r, y);
         toggleRow(a, g, l, r, y, "Demo when no car data", s.demoWhenNoData, ID_DEMO);
-        y += rowH;
-        g.text("Readings come from the car's own sensors. Check", l + 16, y + 20, Gfx.MEDIUM, 11, Draw.DIM, Gfx.LEFT);
-        g.text("them against your gauges before relying on them.", l + 16, y + 36, Gfx.MEDIUM, 11, Draw.DIM, Gfx.LEFT);
     }
 
     public void tap(App a, int id) {
@@ -72,6 +73,7 @@ public final class SettingsScreen extends Screen {
         if (id >= ID_BG && id < ID_BG + 4) s.background = id - ID_BG;
         else if (id >= ID_ACCENT && id < ID_ACCENT + Settings.ACCENTS.length) s.accent = id - ID_ACCENT;
         else if (id == ID_UNITS) s.metric = !s.metric;
+        else if (id >= ID_ENGINE && id < ID_ENGINE + 3) s.setEngine(id - ID_ENGINE);
         else if (id == ID_SHIFT_DOWN) s.shiftRpm = Math.max(4000, s.shiftRpm - 100);
         else if (id == ID_SHIFT_UP) s.shiftRpm = Math.min(7500, s.shiftRpm + 100);
         else if (id == ID_TIRE_DOWN) s.tireTargetQuarterPsi = Math.max(24 * 4, s.tireTargetQuarterPsi - 2);
@@ -104,16 +106,16 @@ public final class SettingsScreen extends Screen {
     }
 
     private static void rowLabel(Gfx g, float l, float y, String name, String value) {
-        g.text(name, l + 16, y + 26, Gfx.MEDIUM, 15, Draw.WHITE, Gfx.LEFT);
-        g.text(value, l + 16, y + 45, Gfx.MEDIUM, 12, Draw.LABEL, Gfx.LEFT);
+        g.text(name, l + 16, y + 25, Gfx.MEDIUM, 15, Draw.WHITE, Gfx.LEFT);
+        g.text(value, l + 16, y + 43, Gfx.MEDIUM, 12, Draw.LABEL, Gfx.LEFT);
     }
 
     private static void divider(Gfx g, float l, float r, float y) { g.rect(l + 16, y, r - 16, y + 1, 0x12FFFFFF); }
 
     private static void toggleRow(App a, Gfx g, float l, float r, float y, String name, boolean on, int id) {
-        g.text(name, l + 16, y + 35, Gfx.MEDIUM, 15, Draw.WHITE, Gfx.LEFT);
-        Draw.toggle(g, r - 16 - 46, y + 15, on, a.accent());
-        a.hit(id, l, y, r, y + 58);
+        g.text(name, l + 16, y + 33, Gfx.MEDIUM, 15, Draw.WHITE, Gfx.LEFT);
+        Draw.toggle(g, r - 16 - 46, y + 13, on, a.accent());
+        a.hit(id, l, y, r, y + 55);
     }
 
     private static void seg(App a, Gfx g, float r, float t, boolean metric) {
@@ -124,6 +126,17 @@ public final class SettingsScreen extends Screen {
         g.text("Imperial", l + 3 + w / 2, t + 19.5f, Gfx.SEMIBOLD, 12, metric ? Draw.LABEL : Draw.WHITE, Gfx.CENTER);
         g.text("Metric", l + 3 + w * 1.5f, t + 19.5f, Gfx.SEMIBOLD, 12, metric ? Draw.WHITE : Draw.LABEL, Gfx.CENTER);
         a.hit(ID_UNITS, l, t - 10, r, t + 40);
+    }
+
+    private static void engineSeg(App a, Gfx g, float r, float t, int engine) {
+        float w = 52, l = r - 3 * w - 6;
+        g.roundRect(l, t, r, t + 30, 10, 0x14FFFFFF);
+        for (int i = 0; i < 3; i++) {
+            float x = l + 3 + i * w;
+            if (i == engine) g.roundRect(x, t + 3, x + w, t + 27, 8, 0x2EFFFFFF);
+            g.text(Settings.ENGINE_NAMES[i], x + w / 2, t + 19.5f, Gfx.SEMIBOLD, 12, i == engine ? Draw.WHITE : Draw.LABEL, Gfx.CENTER);
+            a.hit(ID_ENGINE + i, x, t - 10, x + w, t + 40);
+        }
     }
 
     private static void stepper(App a, Gfx g, float r, float t, int idDown, int idUp) {

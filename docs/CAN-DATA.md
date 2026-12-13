@@ -45,7 +45,13 @@ Measured by the community on a 2018 Q60 Red Sport (VR30DDTT, [bugjosh/appgarage-
 
 ## Not available
 
-The head unit doesn't expose these as sensors: **boost / manifold pressure, intake air temperature, battery voltage, transmission fluid temperature, wheel speeds, yaw rate, AFR, ignition timing, knock and fault codes.** That's why the app's big Home gauge is engine power instead of boost, as in the first mockups.
+The head unit doesn't expose these as sensors: **manifold pressure, intake air temperature, battery voltage, transmission fluid temperature, wheel speeds, yaw rate, AFR, ignition timing, knock, fault codes, and ethanol content.** The app has no boost gauges; its main Home gauge is horsepower and torque.
+
+**Ethanol content:** flex-fuel kits feed the sensor's 0–5 V signal into an ECU input (often the evap purge channel) for the tune to use. The ECU never sends that reading to the head unit, so no head-unit app can display it. The only possible route would be a Bluetooth OBD adapter reading it from the ECU, if your tune exposes it and if apps can use Bluetooth. **Q50 Probe** shows the second part on its System page.
+
+**HP and torque:** type 12 (torque) and type 32 (power = rpm × Nm) come from the engine computer's own torque estimate, not a dyno measurement. When a car sends only one, the app calculates the other: power (kW) = torque (Nm) × rpm × 1.047e-4, which is hp = lb-ft × rpm ÷ 5252.
+
+**Oil pressure:** the VQ37VHR has an oil pressure switch, not a sender, so type 16 is expected to be missing or meaningless. The Engine screen then shows torque in its place.
 
 If one of the unnamed or flag signals turns out to track something useful on your car, open **Data Explorer**, pick it, choose a scale and tap **Show on Home**.
 

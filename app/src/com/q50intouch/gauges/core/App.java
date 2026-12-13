@@ -79,9 +79,11 @@ public final class App {
         else setDemo(s.demoWhenNoData && !carSensorsPresent && ms - startMs > 1500);
         if (demo) {
             if (v.declaredCount() == 0) sim.declareAll(v);
+            sim.setEngine(s.engine);
             sim.step(v, dt, ms);
         }
         v.tick(ms);
+        v.trackPeaks();
         u.metric = s.metric;
         timer.setMetric(s.metric);
         timer.update(v.speedKmh(), dt);

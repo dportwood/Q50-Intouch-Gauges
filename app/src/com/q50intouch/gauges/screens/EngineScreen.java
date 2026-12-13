@@ -30,19 +30,30 @@ public final class EngineScreen extends Screen {
         ringCard(a, g, x, top, x + w3, ringB, "Coolant", u.tempUnit(), v.coolantC(), 40, 130, 110f, Draw.CYAN,
                 v.min[Sig.COOLANT], v.max[Sig.COOLANT], 0, "eng.cool", 0);
         x += w3 + gap;
-        float mn = v.min[Sig.OIL_PRESSURE] * 1000f, mx = v.max[Sig.OIL_PRESSURE] * 1000f;
-        ringCard(a, g, x, top, App.R, ringB, "Oil pressure", u.oilUnit(), v.oilKpa(), 0, 700, Float.NaN, Draw.WHITE,
-                mn, mx, 2, "eng.oilp", u.metric ? 1 : 0);
+        boolean oilP = v.hasOilPressure();     // the VQ37 has no oil pressure sender: show torque instead
+        if (oilP) {
+            float mn = v.min[Sig.OIL_PRESSURE] * 1000f, mx = v.max[Sig.OIL_PRESSURE] * 1000f;
+            ringCard(a, g, x, top, App.R, ringB, "Oil pressure", u.oilUnit(), v.oilKpa(), 0, 700, Float.NaN, Draw.WHITE,
+                    mn, mx, 1, "eng.oilp", u.metric ? 1 : 0);
+        } else {
+            ringCard(a, g, x, top, App.R, ringB, "Torque", u.torqueUnit(), v.torqueNm(), 0, a.s.maxNm(), Float.NaN, Draw.ORANGE,
+                    Float.NaN, v.peakTorqueNm > 0 ? v.peakTorqueNm : Float.NaN, 2, "eng.tqring", 0);
+        }
 
         float w4 = (App.R - App.L - 3 * gap) / 4, tt = ringB + gap;
         x = App.L;
         tile(a, g, x, tt, x + w4, App.B, "RPM", Units.group(a.smooth("eng.rpm", v.rpm())), "", Sig.RPM, 1f, Draw.WHITE);
         x += w4 + gap;
-        tile(a, g, x, tt, x + w4, App.B, "Torque", Units.fmt(a.smooth("eng.tq", u.torque(v.torqueNm())), 0), u.torqueUnit(),
-                Sig.TORQUE, 1f, Draw.ORANGE);
+        if (oilP) {
+            tile(a, g, x, tt, x + w4, App.B, "Torque", Units.fmt(a.smooth("eng.tq", u.torque(v.torqueNm())), 0), u.torqueUnit(),
+                    v.has(Sig.TORQUE) ? Sig.TORQUE : Sig.POWER, 1f, Draw.ORANGE);
+        } else {
+            tile(a, g, x, tt, x + w4, App.B, "Speed", Units.fmt(a.smooth("eng.spd", u.speed(v.speedKmh())), 0), u.speedUnit(),
+                    Sig.SPEED, 1f, Draw.CYAN);
+        }
         x += w4 + gap;
         tile(a, g, x, tt, x + w4, App.B, "Power", Units.fmt(a.smooth("eng.pw", u.power(v.powerKw())), 0), u.powerUnit(),
-                Sig.POWER, 1f, a.accent());
+                v.has(Sig.POWER) ? Sig.POWER : Sig.TORQUE, 1f, a.accent());
         x += w4 + gap;
         tile(a, g, x, tt, App.R, App.B, "Throttle", Units.fmt(a.smooth("eng.thr", v.throttlePct()), 0), "%",
                 Sig.ACCEL_PEDAL, 1f, Draw.GREEN);
@@ -86,7 +97,7 @@ public final class EngineScreen extends Screen {
         Draw.label(g, "Max " + Units.fmt(conv(u, kind, max), dec), r - 16, b - 18, hotPeak ? Draw.RED_TEXT : Draw.LABEL, Gfx.RIGHT);
     }
 
-    private static float conv(Units u, int kind, float v) { return kind == 0 ? u.temp(v) : u.oil(v); }
+    private static float conv(Units u, int kind, float v) { return kind == 0 ? u.temp(v) : (kind == 1 ? u.oil(v) : u.torque(v)); }
 
     private static void tile(App a, Gfx g, float l, float t, float r, float b, String name, String value, String unit,
                              int type, float scale, int color) {

@@ -136,6 +136,7 @@ public final class ProbeActivity extends Activity implements SensorEventListener
         }
         o.add("Private folder writable: " + writable + "  (" + getFilesDir() + ")");
         o.add("External storage: " + Environment.getExternalStorageState());
+        bluetooth(o);
         grep(o, "/proc/mounts", new String[] {"vfat", "sdb", "usb"}, 6, "Mount ");
         o.add("# Vendor packages");
         try {
@@ -161,6 +162,28 @@ public final class ProbeActivity extends Activity implements SensorEventListener
         } catch (Exception e) {
             o.add("unavailable: " + e.getClass().getSimpleName());
         }
+    }
+
+    /**
+     * Whether an app can use Bluetooth: the only possible route to data the head unit does not
+     * expose as sensors (for example ethanol content through an OBD adapter). Read-only:
+     * nothing is enabled, scanned or paired.
+     */
+    private void bluetooth(List<String> o) {
+        boolean feature = getPackageManager().hasSystemFeature(PackageManager.FEATURE_BLUETOOTH);
+        String line = "Bluetooth for apps: feature " + (feature ? "yes" : "no");
+        try {
+            android.bluetooth.BluetoothAdapter bt = android.bluetooth.BluetoothAdapter.getDefaultAdapter();
+            if (bt == null) line += ", adapter none";
+            else {
+                line += ", adapter yes, " + (bt.isEnabled() ? "on" : "off");
+                java.util.Set<android.bluetooth.BluetoothDevice> paired = bt.getBondedDevices();
+                line += ", paired devices " + (paired == null ? 0 : paired.size());
+            }
+        } catch (RuntimeException e) {
+            line += ", adapter blocked (" + e.getClass().getSimpleName() + ")";
+        }
+        o.add(line);
     }
 
     /** Static lines plus the live sensor table. */

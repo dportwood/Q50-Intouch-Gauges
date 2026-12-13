@@ -2,9 +2,11 @@
 
 A gauge app for the lower InTouch screen in 2014–2019 Infiniti Q50 and 2017–2019 Q60. It has carbon-fibre backgrounds and clean, Apple-style widgets that match CarPlay on the upper screen. It reads the car's own sensors: no OBD dongle, no phone.
 
-> **Status: v1.0.0 built, not yet tested in a car.** The app and a diagnostic **Q50 Probe** app build to `.epk` files that App Garage can install. Everything except the car itself has been checked: 54 unit and UI tests pass, the `.epk` format is verified, and every screen has been rendered on a PC. See [what still needs a car](#what-still-needs-a-car).
+> **Status: v1.1.0 built, not yet tested in a car.** The app and a diagnostic **Q50 Probe** app build to `.epk` files that App Garage can install. Everything except the car itself has been checked: 54 unit and UI tests pass, the `.epk` format is verified, and every screen has been rendered on a PC. See [what still needs a car](#what-still-needs-a-car).
 
 ![Dashboard](docs/screenshots/1-home.png)
+
+The dashboard's main gauge is an **HP and torque meter**: outer ring horsepower, inner ring torque, with session peaks. It uses the car's torque and power signals. When the car sends only one of them, the other is calculated (hp = torque × rpm ÷ 5252) and the card says **Calculated**. Pick your engine (VQ37, VR30 or 2.0t) in Settings to scale the rings and set the shift light.
 
 ## Screens
 
@@ -12,10 +14,10 @@ These are the real app, rendered on a PC from the built-in demo drive at the hea
 
 | | |
 |---|---|
-| ![Engine](docs/screenshots/2-engine.png) **Engine:** oil temp, coolant and oil pressure rings with min/max, plus RPM, torque, power and throttle sparklines | ![Race HUD](docs/screenshots/3-race-hud.png) **Race HUD:** shift lights, a huge gear number, speed and RPM |
+| ![Engine](docs/screenshots/2-engine.png) **Engine:** oil temp and coolant rings with min/max, plus oil pressure on cars that send it (torque on the VQ37, which has no sender), and RPM, power and throttle sparklines | ![Race HUD](docs/screenshots/3-race-hud.png) **Race HUD:** shift lights, a huge gear number, speed and RPM |
 | ![Chassis](docs/screenshots/4-chassis.png) **Chassis:** G-force circle with a trail, steering angle, brake and throttle, session peaks | ![Vehicle](docs/screenshots/5-vehicle.png) **Vehicle:** tire pressures with low warnings, odometer, range, fuel, parking brake, gear, lighting |
 | ![Timer](docs/screenshots/6-timer.png) **Timer:** 0–60, 60–130, ¼ mile and 60–0, with a speed curve and your last five runs | ![Data Explorer](docs/screenshots/7-explorer.png) **Data Explorer:** every signal the head unit offers, live, with its rate and range. Pick one, scale it, and show it as the big gauge on Home. |
-| ![Settings](docs/screenshots/8-settings.png) **Settings:** carbon twill, forged carbon, brushed graphite or black, five accent colours, units, shift point, tire target | ![Forged carbon](docs/screenshots/bg-forged.png) **Forged carbon** background |
+| ![Settings](docs/screenshots/8-settings.png) **Settings:** engine (VQ37, VR30, 2.0t), carbon twill, forged carbon, brushed graphite or black, five accent colours, units, shift point, tire target | ![Forged carbon](docs/screenshots/bg-forged.png) **Forged carbon** background |
 
 When the head unit has no vehicle sensors at all (a PC, an emulator), the app runs a demo drive and shows a **DEMO** badge in the left rail. If the sensors exist but send nothing, it shows **NO DATA** instead and never invents readings.
 
@@ -60,9 +62,9 @@ More detail: [build plan](docs/PLAN.md) · [CAN data](docs/CAN-DATA.md) · [desi
 These can't be checked without a car:
 
 - **Install:** whether App Garage on your firmware accepts the `.epk`. It uses the same public certificate as the community apps that install on V37 units.
-- **Sensors:** which sensors your car sends. Scalings are calibrated on a VR30 (3.0t). On a 2.0t, 3.7 or hybrid, oil pressure, power and torque may read wrong or be missing.
+- **Sensors:** which sensors your car sends. Scalings were calibrated on a VR30 (3.0t). On the VQ37 the torque and power signals still need checking against a dyno sheet or the factory Driving Performance screen.
 - **Performance:** frame rate on the head unit's x86 CPU. The app targets 30 fps and caches the background.
-- **Boost:** boost, intake air temperature and battery voltage aren't among the sensors the head unit offers. If Data Explorer finds a signal that tracks boost on your car, use **Show on Home** to make it the big gauge.
+- **Ethanol content:** a flex-fuel sensor wired into the ECU (for example on the evap purge input) is read by the ECU only; the head unit never receives it, so the app can't show it. Q50 Probe reports whether apps can use Bluetooth, the one possible route to an OBD adapter that could read it.
 
 ## Credits
 

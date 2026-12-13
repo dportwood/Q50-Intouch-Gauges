@@ -34,6 +34,8 @@ public final class Vehicle {
     public Vehicle() { reset(); }
 
     public void reset() {
+        peakPowerKw = 0;
+        peakTorqueNm = 0;
         for (int i = 0; i < N; i++) {
             value[i] = Float.NaN;
             min[i] = Float.NaN;
@@ -77,6 +79,8 @@ public final class Vehicle {
     public float get(int type) { return type >= 0 && type < N ? value[type] : Float.NaN; }
 
     public void resetPeaks() {
+        peakPowerKw = 0;
+        peakTorqueNm = 0;
         for (int i = 0; i < N; i++) { min[i] = value[i]; max[i] = value[i]; }
     }
 
@@ -123,7 +127,16 @@ public final class Vehicle {
     public float speedKmh() { return get(Sig.SPEED); }
     public float coolantC() { return get(Sig.COOLANT); }
     public float oilC() { return get(Sig.OIL_TEMP); }
-    public float torqueNm() { return get(Sig.TORQUE); }
+    /** Engine torque in Nm: the car's signal, or power / rpm when only power is sent. */
+    public float torqueNm() {
+        float t = get(Sig.TORQUE);
+        if (!Float.isNaN(t)) return t;
+        float p = get(Sig.POWER), r = rpm();
+        return Float.isNaN(p) || Float.isNaN(r) || r < 400 ? Float.NaN : p / r;
+    }
+
+    /** True when power or torque is worked out from the other signal rather than sent by the car. */
+    public boolean powerCalculated() { return has(Sig.POWER) != has(Sig.TORQUE); }
 
     /** Oil pressure in kPa. Raw is MPa; a negative reading means a wrong-engine signal. */
     public float oilKpa() {
@@ -131,11 +144,31 @@ public final class Vehicle {
         return Float.isNaN(r) || r < 0 ? Float.NaN : r * 1000f;
     }
 
-    /** Engine power in kW. Raw is rpm x Nm. */
+    /** Engine power in kW. The car's signal is rpm x Nm; without it, torque x rpm is used. */
     public float powerKw() {
         float r = get(Sig.POWER);
-        return Float.isNaN(r) ? Float.NaN : Math.max(0f, r * 1.0472e-4f);
+        if (Float.isNaN(r)) {
+            float t = get(Sig.TORQUE), n = rpm();
+            if (Float.isNaN(t) || Float.isNaN(n)) return Float.NaN;
+            r = t * n;
+        }
+        return Math.max(0f, r * 1.0472e-4f);
     }
+
+    /** Session peak power in kW, from the power signal or the best torque x rpm seen. */
+    public float peakPowerKw;
+    /** Session peak torque in Nm. */
+    public float peakTorqueNm;
+
+    /** Updates the power and torque peaks; call once per frame. */
+    public void trackPeaks() {
+        float p = powerKw(), t = torqueNm();
+        if (!Float.isNaN(p) && p > peakPowerKw) peakPowerKw = p;
+        if (!Float.isNaN(t) && t > peakTorqueNm) peakTorqueNm = t;
+    }
+
+    /** True once the car has sent a plausible (non-negative) oil pressure. */
+    public boolean hasOilPressure() { return has(Sig.OIL_PRESSURE) && max[Sig.OIL_PRESSURE] > 0; }
 
     public float throttlePct() { return clampPct(get(Sig.ACCEL_PEDAL)); }
 

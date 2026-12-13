@@ -4,6 +4,7 @@ import java.io.File;
 
 import com.q50intouch.gauges.core.App;
 import com.q50intouch.gauges.core.PerfTimer;
+import com.q50intouch.gauges.core.Settings;
 import com.q50intouch.gauges.core.Sig;
 import com.q50intouch.gauges.core.Spring;
 import com.q50intouch.gauges.core.Store;
@@ -19,6 +20,7 @@ public final class Tests {
         units();
         spring();
         vehicle();
+        powerTorque();
         gears();
         timerZeroSixty();
         timerQuarterAndBraking();
@@ -80,6 +82,28 @@ public final class Tests {
         check("history newest", v.histAt(Sig.RPM, 0) == 29f);
         check("declared via set", v.declared[Sig.RPM]);
         check("NaN ignored", !Float.isNaN(v.get(Sig.RPM)));
+    }
+
+    /** HP and torque: from the car's signals, or each calculated from the other. */
+    static void powerTorque() {
+        Vehicle v = new Vehicle();
+        v.set(Sig.RPM, 5000, 1);
+        v.set(Sig.TORQUE, 300, 1);
+        check("power from torque x rpm", near(v.powerKw(), 157.1f, 0.2f) && v.powerCalculated());
+        check("hp", near(new Units().power(v.powerKw()), 210.7f, 0.5f));
+        v.trackPeaks();
+        check("peak power tracked", near(v.peakPowerKw, 157.1f, 0.2f));
+        Vehicle w = new Vehicle();
+        w.set(Sig.RPM, 6000, 1);
+        w.set(Sig.POWER, 6000 * 475, 1);
+        check("torque from power / rpm", near(w.torqueNm(), 475, 0.01f) && w.powerCalculated());
+        w.set(Sig.TORQUE, 470, 2);
+        check("car torque preferred", near(w.torqueNm(), 470, 0.01f) && !w.powerCalculated());
+        Vehicle idle = new Vehicle();
+        idle.set(Sig.RPM, 0, 1);
+        idle.set(Sig.POWER, 0, 1);
+        check("no torque at 0 rpm", Float.isNaN(idle.torqueNm()));
+        check("no oil pressure on VQ37-like data", !idle.hasOilPressure());
     }
 
     static void gears() {
@@ -163,7 +187,12 @@ public final class Tests {
         // Settings: switch to metric and forged carbon
         app.current = 7;
         app.frame(gfx, t += 33);
-        tap(app, gfx, 700, 56 + 15 + 15, t += 33);
+        check("default engine VQ37", app.s.engine == Settings.ENGINE_VQ37 && app.s.shiftRpm == 7000);
+        tap(app, gfx, 687, 56 + 13 + 15, t += 33);
+        check("engine VR30 selected", app.s.engine == Settings.ENGINE_VR30 && app.s.shiftRpm == 6400);
+        tap(app, gfx, 635, 56 + 13 + 15, t += 33);
+        check("engine back to VQ37", app.s.engine == Settings.ENGINE_VQ37 && app.s.shiftRpm == 7000);
+        tap(app, gfx, 700, 56 + 55 + 13 + 15, t += 33);
         check("units toggle", app.s.metric);
         tap(app, gfx, 330, 56 + 42 + 60, t += 33);
         check("background forged", app.s.background == 1);

@@ -16,6 +16,10 @@ public final class Simulator {
     private float odo = 39931;
     private float prevSpeed;
     private float steer, lat;
+    private int engine;
+
+    /** Shapes the demo engine: Settings.ENGINE_VQ37 (default), ENGINE_VR30 or ENGINE_20T. */
+    public void setEngine(int e) { engine = e; }
 
     public void declareAll(Vehicle v) {
         for (int ty = 12; ty <= 50; ty++) v.declare(ty, "VS_ID_" + Sig.name(ty));
@@ -39,7 +43,8 @@ public final class Simulator {
             throttle = 0; speed = Math.max(0, speed - 20 * dt);
         } else if (loop < 17) {                      // launch
             throttle = 100;
-            float a = 31f / (1f + speed / 85f);      // km/h per s, 0-100 in ~4.3 s
+            float k = engine == Settings.ENGINE_VQ37 ? 0.86f : (engine == Settings.ENGINE_20T ? 0.72f : 1f);
+            float a = 31f * k / (1f + speed / 85f);  // km/h per s: VR30 0-100 in ~4.3 s, VQ37 ~5 s
             speed += a * dt;
         } else if (loop < 22) {                      // hard braking
             throttle = 0; brake = 62;
@@ -60,15 +65,23 @@ public final class Simulator {
         // gears and revs
         if (speed < 3) gear = 1;
         int limit = manual ? 7 : 7;
-        while (gear < limit && speed * RATIO[gear] > (manual ? 6400 : 2100)) gear++;
+        float shiftAt = engine == Settings.ENGINE_VQ37 ? 7000 : (engine == Settings.ENGINE_20T ? 6000 : 6400);
+        while (gear < limit && speed * RATIO[gear] > (manual ? shiftAt : 2100)) gear++;
         while (gear > 1 && speed * RATIO[gear] < (manual ? 2600 : 1150)) gear--;
         float target = Math.max(speed < 3 ? 700 + throttle * 25 : 0, speed * RATIO[gear]);
         if (loop >= 6 && loop < 7 && speed < 8) target = Math.max(target, 2800);  // launch revs
         rpm += (target - rpm) * Math.min(1, 14 * dt);
         rpm += (float) Math.sin(t * 37) * 6;
 
-        // load-dependent torque (VR30-like curve) and power raw = rpm x Nm
-        float curve = rpm < 1600 ? 260 + (rpm - 700) * 0.2f : (rpm < 5200 ? 475 : 475 - (rpm - 5200) * 0.07f);
+        // load-dependent torque curve per engine; power raw = rpm x Nm
+        float curve;
+        if (engine == Settings.ENGINE_VQ37) {          // naturally aspirated: builds to 363 Nm at 5,200 rpm
+            curve = rpm < 5200 ? 250 + (rpm - 700) * 0.025f : 363 - (rpm - 5200) * 0.03f;
+        } else if (engine == Settings.ENGINE_20T) {
+            curve = rpm < 1500 ? 200 + (rpm - 700) * 0.2f : (rpm < 3500 ? 350 : 350 - (rpm - 3500) * 0.04f);
+        } else {
+            curve = rpm < 1600 ? 260 + (rpm - 700) * 0.2f : (rpm < 5200 ? 475 : 475 - (rpm - 5200) * 0.07f);
+        }
         float torque = 35 + (curve - 35) * throttle / 100f;
 
         float dv = (speed - prevSpeed) / dt;
@@ -97,7 +110,7 @@ public final class Simulator {
         v.set(Sig.STEERING, round(steer, 1), ms);
         v.set(Sig.COOLANT, Math.round(coolant), ms);
         v.set(Sig.OIL_TEMP, Math.round(oil), ms);
-        v.set(Sig.OIL_PRESSURE, round(oilMpa, 3), ms);
+        if (engine != Settings.ENGINE_VQ37) v.set(Sig.OIL_PRESSURE, round(oilMpa, 3), ms);   // the VQ37 has no oil pressure sender
         v.set(Sig.RANGE, Math.round(range), ms);
         v.set(Sig.ODOMETER, Math.round(odo), ms);
         v.set(Sig.TIRE_FR, 36.0f, ms);
