@@ -1,22 +1,23 @@
-# Android / Gradle
-.gradle/
+# Build output
 build/
-local.properties
-*.iml
-.idea/
-captures/
-.externalNativeBuild/
-.cxx/
+dist/
 *.apk
 *.aab
 *.epk
+*.idsig
+
+# Signing keys never go in the repo (build.ps1 keeps them in %USERPROFILE%\.q50gauges)
 *.keystore
 *.jks
+keystore-password.txt
 
-# OS
+# IDE / OS
+.idea/
+*.iml
+.vscode/
 .DS_Store
 Thumbs.db
 
-# CAN recordings (may contain the VIN)
+# Recordings may contain the VIN
 recordings/
 *.canlog

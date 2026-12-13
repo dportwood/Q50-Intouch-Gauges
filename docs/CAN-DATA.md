@@ -1,81 +1,54 @@
-# CAN data
+# Car data
 
-## How data reaches the screen
+## How data reaches the app
 
 ```
 Engine ECU ─┐
 ABS / VDC ──┤
-TCU · TPMS ─┼──► CAN gateway ──► InTouch lower screen (App Garage app)
+TCU · TPMS ─┼──► CAN gateway ──► InTouch (Linux) ──► Android 2.3 guest ──► SensorManager ──► app
 Body module ┘
 ```
 
-The head unit only sees the messages the gateway forwards to it. A channel being on the car's CAN bus doesn't mean the head unit receives it. The Data Explorer screen exists to find out what it does receive.
+The head unit turns the CAN messages it receives into standard Android sensors: names `VS_ID_*`, vendor **Ygomi**, types **12–50**. An app reads them with `SensorManager.getSensorList(TYPE_ALL)` and `registerListener`. The value is in `values[0]`. The permission `com.ygomi.permission.IVI_CAN_READ` is granted at install on Android 2.3. Nothing is ever sent to the car.
 
-## Channels by confidence
+Raw CAN frames aren't available to apps, so **Data Explorer lists these sensors**, not CAN IDs.
 
-### Read today
+## The signals
 
-Other App Garage apps already show these, so they reach the head unit.
+Measured by the community on a 2018 Q60 Red Sport (VR30DDTT, [bugjosh/appgarage-dash](https://github.com/bugjosh/appgarage-dash)) and a Q50 3.5 Hybrid (VQ35HR, [czpeanut/q50-app](https://github.com/czpeanut/q50-app)). **Verify against your own gauges.** Meanings and scalings differ between engines.
 
-| Channel | Used on |
-|---|---|
-| Vehicle speed | Home, Race HUD, Timer |
-| Engine RPM | Home, Race HUD |
-| Gear | Home, Race HUD |
-| Boost | Home, Engine, Race HUD |
-| Oil temperature | Home, Engine, Race HUD |
-| Oil pressure | Engine |
-| Coolant temperature | Home, Engine, Race HUD |
-| Throttle / accelerator pedal | Home, Race HUD, Chassis |
-| Fuel flow | Home (trip mpg) |
-| Tire pressure ×4 | Vehicle |
-| Brake lights, turn signals | Timer (staging) |
-| Power and torque | Optional page |
+| Type | Signal | Raw unit / scaling | Used on |
+|---|---|---|---|
+| 12 | Effective torque | Nm on VR30. Signed motor torque on the hybrid. | Home, Engine |
+| 13 | Engine RPM | rpm (reads 0 on the hybrid) | Home, Engine, HUD |
+| 14 | Coolant temperature | °C | Home, Engine, HUD |
+| 15 | Oil temperature | °C | Home, Engine, HUD |
+| 16 | Oil pressure | MPa on VR30 (× 145 = psi); hidden when negative | Engine |
+| 17 | Vehicle speed | km/h | everywhere, Timer |
+| 18 | Distance to empty | km | Home, Vehicle |
+| 19, 29–31 | Fuel consumption (fine, history, average, moment) | unscaled | Data Explorer |
+| 20 | Lateral acceleration | g | Chassis |
+| 21 | Longitudinal acceleration | g | Chassis |
+| 22 | Gear position | P=1 R=2 N=3 D=4, M1–M7 = 16–22 | Home, HUD, Vehicle |
+| 23 | Accelerator pedal | % | Home, Engine, HUD, Chassis |
+| 24 | Brake pedal | 0–90 | Chassis |
+| 25 | Steering angle | degrees, right positive, about ±390 at full lock | Chassis |
+| 27 | Illumination (day/night) | enum | Vehicle, night dimming |
+| 32 | Engine power | rpm × Nm (× 1.047e-4 = kW) | Home, Engine, HUD |
+| 34, 35 | Flat / low tire flags | bit fields | Data Explorer |
+| 36–39 | Tire pressure FR, FL, RR, RL | psi, 0.25 steps | Vehicle |
+| 41, 42 | Tire pressure setting front / rear | enum | Data Explorer |
+| 43 | Odometer | km | Home, Vehicle |
+| 44 | Fuel low | 0/1 | Home, Vehicle |
+| 45 | Parking brake | 0/1 | Home, Vehicle |
+| 26, 28, 33, 40, 46–50 | Regeneration, eco mode, display style, TPMS status, market and others | mostly flags | Data Explorer |
 
-### Likely on the bus: confirm with Data Explorer
+## Not available
 
-Other modules broadcast these all the time on most modern Nissan/Infiniti platforms.
+The head unit doesn't expose these as sensors: **boost / manifold pressure, intake air temperature, battery voltage, transmission fluid temperature, wheel speeds, yaw rate, AFR, ignition timing, knock and fault codes.** That's why the app's big Home gauge is engine power instead of boost, as in the first mockups.
 
-| Channel | Used on | If it's missing |
-|---|---|---|
-| Steering angle and rate | Chassis | Hide the card |
-| Wheel speeds ×4 | Chassis (slip), Timer | Use vehicle speed |
-| Yaw rate | Chassis | Calculate from steering + speed |
-| Lateral and longitudinal G | Chassis | Calculate longitudinal G from speed change and lateral G from yaw × speed |
-| Brake pressure | Chassis | Show brake on/off from the brake light |
-| Intake air temperature | Home, Engine | Hide |
-| Battery voltage | Engine, Vehicle | Hide |
-| Fuel level | Home (range) | Hide range |
-| Outside air temperature | Vehicle, Timer (run conditions) | Hide |
-| Odometer and trip | Vehicle | Hide |
-| Drive mode (Standard, Sport, Sport+, Snow, Eco, Personal) | Home, Vehicle | Hide the pill |
-| Transmission fluid temperature | Engine | Hide |
-| Cruise set speed | Race HUD | Hide |
-| Doors, hood, trunk, seatbelts, headlights, reverse, parking brake | Vehicle | Hide each row |
-| Climate settings | Not used yet | n/a |
+If one of the unnamed or flag signals turns out to track something useful on your car, open **Data Explorer**, pick it, choose a scale and tap **Show on Home**.
 
-### Needs OBD-II requests
+## Getting results out of the car
 
-The engine computer only answers these when asked. The head unit may not be allowed to send requests.
-
-Air-fuel ratio · ignition timing · knock retard · fuel trims · mass airflow · boost target · catalyst temperature · fault codes
-
-### Calculated in the app
-
-No extra access needed:
-
-0–60 and 60–130 times · ¼-mile time and trap speed · lap and sector times · peak, min and max · wheel slip · instant and trip mpg · shift-point advice · estimated wheel horsepower · G from speed change
-
-## How to confirm a channel
-
-1. Open **Data Explorer** and start a recording.
-2. Do one thing at a time and watch which bytes light up:
-   - turn the wheel lock to lock while parked → steering angle
-   - press the brake hard while stopped → brake pressure
-   - switch drive modes → drive mode
-   - open and close each door → body status
-   - let the car warm up → slow-rising temperatures
-3. Tap the ID, choose the bytes, set the type (unsigned or signed, 8 or 16 bit, byte order), scale and offset until the value makes sense, then tap **Make gauge**.
-4. Export the mapping to USB and open a pull request adding it to `assets/signals/`.
-
-A CAN adapter on the OBD port shows the whole bus. That's useful for comparison, but it doesn't show what the head unit itself receives.
+Apps can write only to their own private folder, and the USB stick is read-only to apps. **The screen is the only way data leaves the car**, so Q50 Probe and Data Explorer are laid out to be photographed.
