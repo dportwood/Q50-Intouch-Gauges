@@ -2,7 +2,7 @@
 
 A gauge app for the lower InTouch screen in 2014–2019 Infiniti Q50 and 2017–2019 Q60. It has carbon-fibre backgrounds and clean, Apple-style widgets that match CarPlay on the upper screen. It reads the car's own sensors: no OBD dongle, no phone.
 
-> **Status: v1.1.0 built, not yet tested in a car.** The app and a diagnostic **Q50 Probe** app build to `.epk` files that App Garage can install. Everything except the car itself has been checked: 54 unit and UI tests pass, the `.epk` format is verified, and every screen has been rendered on a PC. See [what still needs a car](#what-still-needs-a-car).
+> **Status: v1.3.0. Installs and runs on a VQ37 Q50.** Q50 Probe has run on the car: App Garage accepted the `.epk`, the car-data permission is granted, and 38 of 41 signals send. The gauges haven't been checked on a drive yet. See [what still needs a car](#what-still-needs-a-car).
 
 ![Dashboard](docs/screenshots/1-home.png)
 
@@ -72,10 +72,10 @@ More detail: [build plan](docs/PLAN.md) · [CAN data](docs/CAN-DATA.md) · [desi
 
 These can't be checked without a car:
 
-- **Install:** whether App Garage on your firmware accepts the `.epk`. It uses the same public certificate as the community apps that install on V37 units.
-- **Sensors:** which sensors your car sends. Scalings were calibrated on a VR30 (3.0t). On the VQ37 the torque and power signals still need checking against a dyno sheet or the factory Driving Performance screen.
+- **Install:** confirmed on a VQ37 Q50 (InTouch build 20141111). Other firmware may differ.
+- **Update rate:** the probe saw every signal at 1 Hz. If the gauges also update only once a second, RPM and wheel slip will lag. Data Explorer's Hz column shows the real rate.
 - **Performance:** frame rate on the head unit's x86 CPU. The app targets 30 fps and caches the background.
-- **Ethanol content:** a flex-fuel sensor wired into the ECU (for example on the evap purge input) is read by the ECU only; the head unit never receives it, so the app can't show it. Q50 Probe reports whether apps can use Bluetooth, the one possible route to an OBD adapter that could read it.
+- **Ethanol content:** a flex-fuel sensor wired into the ECU (for example on the evap purge input) is read only by the ECU. The head unit never receives it, and this head unit has no Bluetooth for an OBD adapter, so the app can't show it.
 
 ## Credits
 

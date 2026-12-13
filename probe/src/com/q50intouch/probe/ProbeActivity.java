@@ -72,7 +72,8 @@ public final class ProbeActivity extends Activity implements SensorEventListener
             if (all != null) sensors.addAll(all);
         } catch (RuntimeException ignored) { }
         for (Sensor s : sensors) {
-            try { sm.registerListener(this, s, 100000); } catch (RuntimeException ignored) { }
+            // ask for the fastest rate the unit allows, so the Hz column shows its real ceiling
+            try { sm.registerListener(this, s, SensorManager.SENSOR_DELAY_FASTEST); } catch (RuntimeException ignored) { }
         }
         markMs = SystemClock.uptimeMillis();
         buildStatic();
@@ -153,6 +154,7 @@ public final class ProbeActivity extends Activity implements SensorEventListener
         o.add("# System services");
         try {
             String[] s = (String[]) Class.forName("android.os.ServiceManager").getMethod("listServices").invoke(null);
+            if (s == null) { o.add("not listed by this unit"); return; }
             StringBuilder b = new StringBuilder();
             for (String x : s) {
                 if (b.length() + x.length() > 86) { o.add(b.toString()); b.setLength(0); }
@@ -197,8 +199,8 @@ public final class ProbeActivity extends Activity implements SensorEventListener
         List<String> o = new ArrayList<String>();
         int live = 0;
         for (Sensor s : sensors) if (s.getType() >= 0 && s.getType() < MAX_TYPE && count[s.getType()] > 0) live++;
-        o.add("# Vehicle sensors: " + sensors.size() + " found, " + live + " sending");
-        o.add("type  name                          value        events    Hz   max / resolution  vendor");
+        o.add("# Vehicle sensors: " + sensors.size() + " found, " + live + " sending (fastest rate requested)");
+        o.add("type  name                          value        events    Hz    max / resolution  vendor");
         for (Sensor s : sensors) {
             int t = s.getType();
             String name = s.getName() == null ? "?" : s.getName();
@@ -206,7 +208,7 @@ public final class ProbeActivity extends Activity implements SensorEventListener
             boolean in = t >= 0 && t < MAX_TYPE;
             String v = in && count[t] > 0 ? num(value[t]) : "no data";
             o.add(pad(String.valueOf(t), 6) + pad(cut(name, 29), 30) + pad(v, 13) + pad(in ? String.valueOf(count[t]) : "-", 10)
-                    + pad(in ? String.valueOf(Math.round(hz[t])) : "-", 5) + pad(num(s.getMaximumRange()) + " / " + num(s.getResolution()), 18)
+                    + pad(in ? String.valueOf(Math.round(hz[t] * 10) / 10f) : "-", 6) + pad(num(s.getMaximumRange()) + " / " + num(s.getResolution()), 18)
                     + s.getVendor());
         }
         o.addAll(staticLines);

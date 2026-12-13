@@ -22,7 +22,7 @@ public final class Simulator {
     public void setEngine(int e) { engine = e; }
 
     public void declareAll(Vehicle v) {
-        for (int ty = 12; ty <= 50; ty++) v.declare(ty, "VS_ID_" + Sig.name(ty));
+        for (int ty = 12; ty <= 52; ty++) v.declare(ty, "VS_ID_" + Sig.name(ty));
     }
 
     /** Jump the script to an absolute time (used by the preview to pick a moment). */
@@ -126,7 +126,8 @@ public final class Simulator {
         v.set(Sig.LOW_TIRE, 2, ms);
         v.set(Sig.FUEL_LOW, 0, ms);
         v.set(Sig.HAND_BRAKE, loop < 3 ? 1 : 0, ms);
-        v.set(Sig.ILLUMI, 0, ms);
+        v.set(Sig.DOOR_SW, 0, ms);
+        v.set(Sig.FLASH_INDICATOR, loop > 22 && loop < 24 ? 1 : 0, ms);
         v.set(Sig.FUEL_MOMENT, Math.round(throttle * 9 + 40), ms);
         v.set(Sig.FUEL_AVERAGE, 112, ms);
     }

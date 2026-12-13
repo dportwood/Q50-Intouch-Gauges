@@ -43,6 +43,10 @@ public final class Sig {
     public static final int ODOMETER = 43;
     public static final int FUEL_LOW = 44;
     public static final int HAND_BRAKE = 45;
+    public static final int MARKET = 49;
+    public static final int DOOR_SW = 50;         // bit field, 0 = all closed (VQ37 Q50)
+    public static final int FLASH_INDICATOR = 51; // turn signals, 0 = off (VQ37 Q50)
+    public static final int IOP_ILL = 52;
 
     /** Signals worth subscribing to at game rate. */
     public static final int[] FAST = {TORQUE, RPM, SPEED, LAT_G, LONG_G, GEAR, ACCEL_PEDAL, BRAKE_PEDAL, STEERING, POWER};
@@ -63,7 +67,8 @@ public final class Sig {
             "MOMENT_FUEL_CONSUMPTION", "ENGINE_POWER", "DISPLAY_STYLE", "FLAT_TIRE", "LOW_TIRE_PRESSURE",
             "TIRE_PRESSURE_DATA_FR", "TIRE_PRESSURE_DATA_FL", "TIRE_PRESSURE_DATA_RR", "TIRE_PRESSURE_DATA_RL",
             "TRANSMITTER_STATUS", "SETTING_PRESSURE_FRONT", "SETTING_PRESSURE_REAR", "DISTANCETOTALIZER",
-            "FUEL_LOW", "HAND_BRAKE", "SELECT_PRESSURE_SUPPORT", "RESET_TPMS", "ICCExistance", "MARKET", "IOP_ILL"
+            "FUEL_LOW", "HAND_BRAKE", "SELECT_PRESSURE_SUPPORT", "RESET_TPMS", "ICCExistance", "MARKET", "DOOR_SW",
+            "FLASH_INDICATOR", "IOP_ILL"
         };
         for (int i = 0; i < n.length; i++) NAMES[12 + i] = n[i];
     }

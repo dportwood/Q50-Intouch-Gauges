@@ -41,7 +41,24 @@ Measured by the community on a 2018 Q60 Red Sport (VR30DDTT, [bugjosh/appgarage-
 | 43 | Odometer | km | Home, Vehicle |
 | 44 | Fuel low | 0/1 | Home, Vehicle |
 | 45 | Parking brake | 0/1 | Home, Vehicle |
-| 26, 28, 33, 40, 46–50 | Regeneration, eco mode, display style, TPMS status, market and others | mostly flags | Data Explorer |
+| 50 | Door switches | bit field, 0 = all closed (VQ37 Q50) | Vehicle |
+| 51 | Flash indicator (turn signals) | 0 = off, max 7 (VQ37 Q50) | Vehicle |
+| 26, 28, 33, 40, 46–49, 52 | Regeneration, eco mode, display style, TPMS status, market, IOP_ILL and others | mostly flags | Data Explorer |
+
+## Measured on a VQ37 Q50
+
+Q50 Probe on this project's car (Android 2.3.7.0913, build 20141111, 800 × 480 at 240 dpi, 64 MB heap):
+
+- **41 sensors, types 12–52; 38 sending** at idle in Park. Types 50 (`DOOR_SW`) and 51 (`FLASH_INDICATOR`) exist here but weren't on the cars measured before.
+- **Power is rpm × torque:** at 890.6 rpm and 19 Nm, type 32 read 16,921.9 (890.6 × 19 = 16,921). The HP/torque meter uses this directly.
+- **Oil pressure reads −0.098:** no sender, as expected for the VQ37VHR. The Engine screen shows torque instead.
+- **Tire pressures read 0** while parked, with the low-tire flags at 15. The tire sensors sleep until the car moves, so the app treats 0 as "no reading yet" rather than four flat tires.
+- **Illumination (27), regeneration (26) and eco mode (28) send nothing.**
+- **Every signal arrived at 1 Hz** when the probe requested 10 Hz. Probe 1.3 requests the fastest rate to find the real ceiling. The gauges app requests "game" rate for fast signals, and Data Explorer shows what it actually gets.
+- **No Bluetooth** for apps (feature no, adapter none), so an OBD adapter can't be used, and ethanol content can't reach this head unit any other way.
+- The install worked: App Garage accepted our `.epk` and granted `IVI_CAN_READ`.
+
+Still to confirm: whether the odometer (43, 179,156.94) and distance to empty (18, 399.4) are in km or miles.
 
 ## Not available
 

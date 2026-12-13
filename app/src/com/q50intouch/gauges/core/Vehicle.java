@@ -181,10 +181,21 @@ public final class Vehicle {
     public float longG() { return get(Sig.LONG_G); }
     public float steeringDeg() { return get(Sig.STEERING); }
 
-    /** Tire pressure in psi; index 0 FL, 1 FR, 2 RL, 3 RR. */
+    /**
+     * Tire pressure in psi; index 0 FL, 1 FR, 2 RL, 3 RR. NaN until the tire sensors report:
+     * they sleep while parked and send 0 until the car has moved.
+     */
     public float tirePsi(int i) {
         int[] t = {Sig.TIRE_FL, Sig.TIRE_FR, Sig.TIRE_RL, Sig.TIRE_RR};
-        return get(t[i]);
+        float p = get(t[i]);
+        return Float.isNaN(p) || p <= 0 ? Float.NaN : p;
+    }
+
+    /** True when the tire signals exist but no sensor has reported a pressure yet. */
+    public boolean tiresWaiting() {
+        if (!has(Sig.TIRE_FL) && !has(Sig.TIRE_FR)) return false;
+        for (int i = 0; i < 4; i++) if (!Float.isNaN(tirePsi(i))) return false;
+        return true;
     }
 
     private static float clampPct(float v) {

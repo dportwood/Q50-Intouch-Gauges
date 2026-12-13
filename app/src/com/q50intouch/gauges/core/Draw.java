@@ -204,7 +204,7 @@ public final class Draw {
 
     public static final int IC_HOME = 0, IC_ENGINE = 1, IC_HUD = 2, IC_CHASSIS = 3, IC_TIRE = 4, IC_TIMER = 5,
             IC_EXPLORER = 6, IC_SETTINGS = 7, IC_BATTERY = 8, IC_ROAD = 9, IC_FUEL = 10, IC_BRAKE = 11,
-            IC_GEAR = 12, IC_LIGHT = 13, IC_PULSE = 14;
+            IC_GEAR = 12, IC_LIGHT = 13, IC_PULSE = 14, IC_DOOR = 15, IC_SIGNAL = 16;
 
     public static void icon(Gfx g, int id, float cx, float cy, float size, int color) {
         float s = size / 24f, ox = cx - 12 * s, oy = cy - 12 * s, w = 2 * s;
@@ -283,6 +283,15 @@ public final class Draw {
                 break;
             case IC_PULSE:
                 poly(g, ox, oy, s, new float[] {2, 12, 7, 12, 10, 5, 14, 19, 17, 12, 22, 12}, w, color, false);
+                break;
+            case IC_DOOR:
+                poly(g, ox, oy, s, new float[] {5, 21, 5, 9, 11, 3, 19, 3, 19, 21}, w, color, true);
+                ln(g, ox, oy, s, 5, 11, 19, 11, w, color);
+                ln(g, ox, oy, s, 14, 15, 16, 15, w, color);
+                break;
+            case IC_SIGNAL:
+                poly(g, ox, oy, s, new float[] {9, 6, 3, 12, 9, 18}, w, color, true);
+                poly(g, ox, oy, s, new float[] {15, 6, 21, 12, 15, 18}, w, color, true);
                 break;
             default:
                 break;

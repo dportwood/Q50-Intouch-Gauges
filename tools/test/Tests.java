@@ -79,6 +79,12 @@ public final class Tests {
         check("throttle clamped", near(v.throttlePct(), 100, 0.01f));
         v.set(Sig.TIRE_FL, 35.75f, 6);
         check("tire FL index", near(v.tirePsi(0), 35.75f, 0.001f));
+        v.set(Sig.TIRE_FR, 0, 6);
+        check("0 psi means no reading yet", Float.isNaN(v.tirePsi(1)));
+        Vehicle parked = new Vehicle();
+        for (int t = Sig.TIRE_FR; t <= Sig.TIRE_RL; t++) parked.set(t, 0, 1);
+        check("tires waiting while parked", parked.tiresWaiting());
+        check("not waiting once one reports", !v.tiresWaiting());
         check("min/max", v.max[Sig.OIL_PRESSURE] == 0.4f && v.min[Sig.OIL_PRESSURE] == -0.1f);
         for (int t = 0; t < 30; t++) { v.set(Sig.RPM, t, 1000 + t * 100); v.tick(1000 + t * 100); }
         check("history newest", v.histAt(Sig.RPM, 0) == 29f);

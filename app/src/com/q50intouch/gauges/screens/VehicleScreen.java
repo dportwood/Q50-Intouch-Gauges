@@ -29,6 +29,7 @@ public final class VehicleScreen extends Screen {
         boolean fuelLow = v.has(Sig.FUEL_LOW) && v.get(Sig.FUEL_LOW) > 0;
         int alerts = lows + (fuelLow ? 1 : 0);
         if (alerts > 0) Draw.pill(g, alerts + (alerts == 1 ? " alert" : " alerts"), App.R, App.T + 2, Draw.ORANGE_TEXT, 0x29FF9F0A, false, Gfx.RIGHT);
+        else if (v.tiresWaiting()) Draw.pill(g, "Tire sensors wake once you drive", App.R, App.T + 2, Draw.LABEL, 0x14FFFFFF, true, Gfx.RIGHT);
         else Draw.pill(g, "All good", App.R, App.T + 2, Draw.GREEN_TEXT, 0x2630D158, true, Gfx.RIGHT);
 
         // tire card
@@ -53,7 +54,7 @@ public final class VehicleScreen extends Screen {
         // status list
         float lx = r + 12;
         Draw.card(g, lx, top, App.R, b);
-        float rowH = 50, y = top + 4;
+        float rowH = 44, y = top + 4;
         String odo = v.has(Sig.ODOMETER) ? Units.group(u.dist(v.get(Sig.ODOMETER))) + " " + u.distUnit() : "–";
         String range = v.has(Sig.RANGE) ? Units.fmt(u.dist(v.get(Sig.RANGE)), 0) + " " + u.distUnit() : "–";
         String gear = v.has(Sig.GEAR) ? Sig.gearLabel(v.get(Sig.GEAR)) + (Sig.isManual(v.get(Sig.GEAR)) ? " · manual" : "") : "–";
@@ -66,17 +67,23 @@ public final class VehicleScreen extends Screen {
                 fuelLow ? Draw.ORANGE_TEXT : Draw.GREEN_TEXT, true); y += rowH;
         row(g, lx, y, Draw.IC_BRAKE, hb ? Draw.ORANGE : Draw.RED, "Parking brake", v.has(Sig.HAND_BRAKE) ? (hb ? "On" : "Off") : "–",
                 hb ? Draw.ORANGE_TEXT : Draw.LABEL, true); y += rowH;
+        int doors = v.has(Sig.DOOR_SW) ? Math.round(v.get(Sig.DOOR_SW)) : -1;
+        row(g, lx, y, Draw.IC_DOOR, doors > 0 ? Draw.ORANGE : Draw.GREEN, "Doors & trunk", doors < 0 ? "–" : (doors == 0 ? "All closed" : "Open · code " + doors),
+                doors > 0 ? Draw.ORANGE_TEXT : (doors == 0 ? Draw.GREEN_TEXT : Draw.LABEL), true); y += rowH;
+        int flash = v.has(Sig.FLASH_INDICATOR) ? Math.round(v.get(Sig.FLASH_INDICATOR)) : -1;
+        row(g, lx, y, Draw.IC_SIGNAL, flash > 0 ? Draw.GREEN : 0xFF8E8E93, "Turn signals", flash < 0 ? "–" : (flash == 0 ? "Off" : "On · code " + flash),
+                flash > 0 ? Draw.GREEN_TEXT : Draw.LABEL, true); y += rowH;
         row(g, lx, y, Draw.IC_GEAR, Draw.PURPLE, "Gear selector", gear, Draw.LABEL, true); y += rowH;
-        row(g, lx, y, Draw.IC_LIGHT, Draw.YELLOW, "Dash lighting", lights, Draw.LABEL, true); y += rowH;
+        if (v.has(Sig.ILLUMI)) { row(g, lx, y, Draw.IC_LIGHT, Draw.YELLOW, "Dash lighting", lights, Draw.LABEL, true); y += rowH; }
         row(g, lx, y, Draw.IC_PULSE, Draw.CYAN, "Signals live", live + " of " + v.declaredCount(), Draw.LABEL, false);
     }
 
     private static void row(Gfx g, float l, float y, int icon, int tint, String name, String value, int valueColor, boolean divider) {
-        g.roundRect(l + 14, y + 10, l + 44, y + 40, 8, tint);
-        Draw.icon(g, icon, l + 29, y + 25, 18, 0xFF000000);
-        g.text(name, l + 56, y + 30.5f, Gfx.MEDIUM, 15, Draw.WHITE, Gfx.LEFT);
-        Draw.num(g, value, App.R - 14, y + 30.5f, Gfx.SEMIBOLD, 15, valueColor, Gfx.RIGHT);
-        if (divider) g.rect(l + 14, y + 49, App.R - 14, y + 50, 0x12FFFFFF);
+        g.roundRect(l + 14, y + 8, l + 42, y + 36, 8, tint);
+        Draw.icon(g, icon, l + 28, y + 22, 17, 0xFF000000);
+        g.text(name, l + 54, y + 27.5f, Gfx.MEDIUM, 15, Draw.WHITE, Gfx.LEFT);
+        Draw.num(g, value, App.R - 14, y + 27.5f, Gfx.SEMIBOLD, 15, valueColor, Gfx.RIGHT);
+        if (divider) g.rect(l + 14, y + 43, App.R - 14, y + 44, 0x12FFFFFF);
     }
 
     /** Top-down car, 68 x 296, tires highlighted when low. Order FL, FR, RL, RR. */
