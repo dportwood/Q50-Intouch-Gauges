@@ -8,6 +8,7 @@ import com.q50intouch.gauges.core.Settings;
 import com.q50intouch.gauges.core.Sig;
 import com.q50intouch.gauges.core.Spring;
 import com.q50intouch.gauges.core.Store;
+import com.q50intouch.gauges.core.Traction;
 import com.q50intouch.gauges.core.Units;
 import com.q50intouch.gauges.core.Vehicle;
 
@@ -21,6 +22,7 @@ public final class Tests {
         spring();
         vehicle();
         powerTorque();
+        traction();
         gears();
         timerZeroSixty();
         timerQuarterAndBraking();
@@ -104,6 +106,79 @@ public final class Tests {
         idle.set(Sig.POWER, 0, 1);
         check("no torque at 0 rpm", Float.isNaN(idle.torqueNm()));
         check("no oil pressure on VQ37-like data", !idle.hasOilPressure());
+    }
+
+    /** Wheel slip: grip under steady acceleration, a launch spin, the gear-ratio method, saved ratios. */
+    static void traction() {
+        float dt = 0.033f;
+        // 1. 0.4 g with the wheels tracking the car: no slip
+        Vehicle v = new Vehicle();
+        Traction tr = new Traction(new Store.Memory());
+        float truth = 0;
+        float maxGrip = 0;
+        for (int i = 0; i < 180; i++) {
+            truth += 0.4f * 35.304f * dt;
+            v.set(Sig.SPEED, truth, i); v.set(Sig.LONG_G, 0.4f, i);
+            tr.update(v, dt);
+            if (i > 15) maxGrip = Math.max(maxGrip, tr.slipPct);
+        }
+        check("grip reads under 2% (" + maxGrip + ")", maxGrip < 2f);
+        check("grip status", tr.status == Traction.GRIP);
+
+        // 2. launch with 15% wheelspin for one second, then grip
+        v = new Vehicle();
+        tr = new Traction(new Store.Memory());
+        truth = 0;
+        float peak = 0, after = 0;
+        for (int i = 0; i < 120; i++) {
+            truth += 0.5f * 35.304f * dt;
+            boolean spinning = i < 30;
+            float wheel = spinning ? truth * 1.15f + 2f : truth;
+            v.set(Sig.SPEED, wheel, i); v.set(Sig.LONG_G, 0.5f, i);
+            tr.update(v, dt);
+            if (spinning) peak = Math.max(peak, tr.slipPct);
+            if (i == 119) after = tr.slipPct;
+        }
+        check("launch spin detected (" + peak + "%)", peak >= 8f);
+        check("spin status reached", tr.peakPct >= Traction.SLIP_AT);
+        check("back to grip after spin (" + after + "%)", after < 3f);
+
+        // 3. gear ratio: speed from undriven wheels, rear spins in M3
+        Store store = new Store.Memory();
+        v = new Vehicle();
+        tr = new Traction(store);
+        for (int i = 0; i < 400; i++) {                       // 13 s steady cruise at 80 km/h in M3
+            v.set(Sig.SPEED, 80, i); v.set(Sig.RPM, 80 * 48, i); v.set(Sig.GEAR, 18, i);
+            v.set(Sig.ACCEL_PEDAL, 20, i); v.set(Sig.LONG_G, 0, i);
+            tr.update(v, dt);
+        }
+        check("ratio learned in 3rd", tr.ratioLearned(3));
+        v.set(Sig.RPM, 80 * 48 * 1.15f, 401); v.set(Sig.ACCEL_PEDAL, 100, 401);
+        tr.update(v, dt);
+        check("gear-ratio slip about 15% (" + tr.gearSlipPct + ")", near(tr.gearSlipPct, 15f, 1f));
+        check("gear-ratio source shown", tr.source == 2 && near(tr.slipPct, 15f, 1f));
+        check("ratio saved", store.getString("ratio3", "").length() > 0);
+        check("ratio loaded on restart", new Traction(store).ratioLearned(3));
+        check("low gears skipped", !tr.ratioLearned(1) && !tr.ratioLearned(2));
+
+        // 4. launch uphill: the sensor reads 0.03 g low; waiting at the line teaches the offset
+        v = new Vehicle();
+        tr = new Traction(new Store.Memory());
+        truth = 0;
+        float worst = 0;
+        for (int i = 0; i < 60; i++) { v.set(Sig.SPEED, 0, i); v.set(Sig.LONG_G, -0.03f, i); tr.update(v, dt); }
+        for (int i = 0; i < 120; i++) {
+            truth += 0.4f * 35.304f * dt;
+            v.set(Sig.SPEED, truth, 100 + i); v.set(Sig.LONG_G, 0.4f - 0.03f, 100 + i);
+            tr.update(v, dt);
+            worst = Math.max(worst, tr.slipPct);
+        }
+        check("no false slip on a slope (" + worst + "%)", worst < Traction.SLIP_AT);
+
+        // 5. missing signals
+        Traction none = new Traction(null);
+        none.update(new Vehicle(), dt);
+        check("no speed signal gives no estimate", Float.isNaN(none.slipPct) && none.status == Traction.UNKNOWN);
     }
 
     static void gears() {

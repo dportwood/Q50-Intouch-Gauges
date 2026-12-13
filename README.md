@@ -14,12 +14,23 @@ These are the real app, rendered on a PC from the built-in demo drive at the hea
 
 | | |
 |---|---|
-| ![Engine](docs/screenshots/2-engine.png) **Engine:** oil temp and coolant rings with min/max, plus oil pressure on cars that send it (torque on the VQ37, which has no sender), and RPM, power and throttle sparklines | ![Race HUD](docs/screenshots/3-race-hud.png) **Race HUD:** shift lights, a huge gear number, speed and RPM |
-| ![Chassis](docs/screenshots/4-chassis.png) **Chassis:** G-force circle with a trail, steering angle, brake and throttle, session peaks | ![Vehicle](docs/screenshots/5-vehicle.png) **Vehicle:** tire pressures with low warnings, odometer, range, fuel, parking brake, gear, lighting |
+| ![Engine](docs/screenshots/2-engine.png) **Engine:** oil temp and coolant rings with min/max, plus oil pressure on cars that send it (torque on the VQ37, which has no sender), and RPM, power and throttle sparklines | ![Race HUD](docs/screenshots/3-race-hud.png) **Race HUD:** shift lights, a huge gear number, speed, RPM and a traction bar |
+| ![Chassis](docs/screenshots/4-chassis.png) **Chassis:** G-force circle with a trail, steering angle, brake and throttle, and estimated wheel slip ([how](#wheel-slip)) | ![Vehicle](docs/screenshots/5-vehicle.png) **Vehicle:** tire pressures with low warnings, odometer, range, fuel, parking brake, gear, lighting |
 | ![Timer](docs/screenshots/6-timer.png) **Timer:** 0–60, 60–130, ¼ mile and 60–0, with a speed curve and your last five runs | ![Data Explorer](docs/screenshots/7-explorer.png) **Data Explorer:** every signal the head unit offers, live, with its rate and range. Pick one, scale it, and show it as the big gauge on Home. |
 | ![Settings](docs/screenshots/8-settings.png) **Settings:** engine (VQ37, VR30, 2.0t), carbon twill, forged carbon, brushed graphite or black, five accent colours, units, shift point, tire target | ![Forged carbon](docs/screenshots/bg-forged.png) **Forged carbon** background |
 
 When the head unit has no vehicle sensors at all (a PC, an emulator), the app runs a demo drive and shows a **DEMO** badge in the left rail. If the sensors exist but send nothing, it shows **NO DATA** instead and never invents readings.
+
+## Wheel slip
+
+![Launch with wheelspin](docs/screenshots/9-launch-chassis.png)
+
+The head unit sends no individual wheel speeds and no AWD data, so slip is **estimated**, two ways:
+
+- **Speed against the G-sensor.** The speed signal comes from the wheels; the G-sensor measures how fast the car really accelerates. When the wheels spin, speed climbs faster than the G-force allows, and the gap is the slip. The sensor's offset is learned while you wait at the line, so a sloped start doesn't read as slip.
+- **RPM against speed in manual gears 3–7.** The app learns each gear's rpm-per-mph while you cruise, then flags rpm running ahead of speed. This catches slip if the speed signal comes from the undriven wheels. 1st and 2nd are skipped because the torque converter slips there.
+
+The larger estimate is shown as **Grip** (under 4%), **Slip** or **Wheelspin** (12% and up) on Chassis and the Race HUD, and each timed run records its peak slip. Spin also inflates the speed signal, so a run with heavy wheelspin times slightly quick. These are estimates to check against a real launch.
 
 ## Install
 

@@ -98,7 +98,13 @@ public final class Simulator {
         odo += speed * dt / 3600f;
         float oilMpa = (0.12f + rpm * 0.000062f) * (1.15f - 0.15f * warm);
 
-        v.set(Sig.SPEED, round(speed, 1), ms);
+        // launch wheelspin: the wheels (and so the speed signal) run ahead of the car for about a second
+        float spin = 0;
+        if (loop >= 6 && loop < 8.5f) {
+            float s = loop - 6;
+            spin = s < 0.35f ? 0.18f * s / 0.35f : 0.18f * (float) Math.exp(-(s - 0.35f) / 0.45f);
+        }
+        v.set(Sig.SPEED, round(speed * (1 + spin) + (spin > 0 ? 1.5f * spin / 0.18f : 0), 1), ms);
         v.set(Sig.RPM, Math.round(rpm), ms);
         v.set(Sig.GEAR, speed < 0.2f && loop < 6.5f ? (loop < 3 ? 1 : 4) : (manual ? 15 + gear : 4), ms);
         v.set(Sig.ACCEL_PEDAL, round(throttle, 1), ms);

@@ -28,6 +28,9 @@ public final class Preview {
         for (int i = 0; i < names.length; i++) {
             render(i, at[i], base, new File(out, names[i] + ".png"), Settings.BG_TWILL);
         }
+        // launch with wheelspin, for the traction display
+        render(2, 204.75f, base, new File(out, "9-launch-hud.png"), Settings.BG_TWILL);
+        render(3, 204.75f, base, new File(out, "9-launch-chassis.png"), Settings.BG_TWILL);
         // background variants of the home screen
         String[] bgs = {"twill", "forged", "brushed", "black"};
         for (int b = 0; b < 4; b++) render(0, 208.6f, base, new File(out, "bg-" + bgs[b] + ".png"), b);

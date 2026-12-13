@@ -61,6 +61,7 @@ public final class TimerScreen extends Screen {
             else if (t.mode == PerfTimer.BRAKING)
                 sub += " · " + Units.fmt(a.u.metric ? t.lastDistance : t.lastDistance * 3.28084f, 0) + (a.u.metric ? " m" : " ft");
             else sub += " · last run";
+            if (!Float.isNaN(t.lastPeakSlip)) sub += " · peak slip " + Units.fmt(t.lastPeakSlip, 0) + "%";
         } else if (t.state == PerfTimer.RUNNING) {
             sub += " · " + Units.fmt(a.u.metric ? t.distance : t.distance * 3.28084f, 0) + (a.u.metric ? " m" : " ft");
         }

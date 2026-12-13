@@ -4,6 +4,7 @@ import com.q50intouch.gauges.core.App;
 import com.q50intouch.gauges.core.Draw;
 import com.q50intouch.gauges.core.Gfx;
 import com.q50intouch.gauges.core.Screen;
+import com.q50intouch.gauges.core.Traction;
 import com.q50intouch.gauges.core.Units;
 import com.q50intouch.gauges.core.Vehicle;
 
@@ -104,15 +105,7 @@ public final class ChassisScreen extends Screen {
         g.text("Speed", x + 16, by + 52 + 5, Gfx.SEMIBOLD, 11, Draw.LABEL, Gfx.LEFT);
         g.text(Units.fmt(spd, 0) + " " + a.u.speedUnit(), App.R - 16, by + 52 + 5, Gfx.SEMIBOLD, 14, Draw.WHITE, Gfx.RIGHT);
 
-        Draw.card(g, x, t3, App.R, b);
-        float cw = (App.R - x - 32) / 4;
-        String[] names = {"Left", "Right", "Brake", "Accel"};
-        float[] vals = {peakLeft, peakRight, peakBrake, peakAccel};
-        for (int i = 0; i < 4; i++) {
-            float px = x + 16 + i * cw;
-            Draw.label(g, names[i] + " g", px, t3 + h / 2 - 8, Draw.LABEL, Gfx.LEFT);
-            Draw.num(g, Units.fmt(vals[i], 2), px, t3 + h / 2 + 20, Gfx.BOLD, 22, Draw.WHITE, Gfx.LEFT);
-        }
+        traction(a, g, x, t3, App.R, b);
     }
 
     public void tap(App a, int id) {
@@ -120,7 +113,24 @@ public final class ChassisScreen extends Screen {
             peakLeft = peakRight = peakBrake = peakAccel = 0;
             trailN = 0;
             a.v.resetPeaks();
+            a.traction.resetPeak();
         }
+    }
+
+    /** Estimated wheel slip: value, Grip / Slip / Wheelspin, bar, peak and which method gave it. */
+    static void traction(App a, Gfx g, float l, float t, float r, float b) {
+        Traction tr = a.traction;
+        Draw.card(g, l, t, r, b);
+        Draw.label(g, "Traction", l + 16, t + 27, Draw.LABEL, Gfx.LEFT);
+        Draw.label(g, "Peak " + Units.fmt(tr.peakPct, 0) + "%", r - 16, t + 27, Draw.LABEL, Gfx.RIGHT);
+        float shown = a.smooth("ch.slip", tr.slipPct);
+        int c = Traction.statusColor(tr.status);
+        float w = Draw.num(g, Float.isNaN(shown) ? "–" : Units.fmt(shown, 0) + "%", l + 16, t + 70, Gfx.BOLD, 34, Draw.WHITE, Gfx.LEFT);
+        if (tr.status != Traction.UNKNOWN)
+            Draw.pill(g, Traction.statusName(tr.status), l + 28 + w, t + 49, c, Draw.alpha(c, 0.18f), true, Gfx.LEFT);
+        Draw.bar(g, l + 16, t + 84, r - 16, t + 92, Float.isNaN(shown) ? Float.NaN : shown / 25f, c);
+        String src = tr.source == 2 ? "Estimated from engine rpm and gear" : (tr.source == 1 ? "Estimated from speed and G-sensor" : "Needs speed and G-sensor signals");
+        g.text(src, l + 16, t + 112, Gfx.MEDIUM, 11, Draw.DIM, Gfx.LEFT);
     }
 
     private static float clampG(float g) {

@@ -27,6 +27,7 @@ public final class App {
     public final Settings s;
     public final Units u = new Units();
     public final PerfTimer timer;
+    public final Traction traction;
     public final Screen[] screens;
     public int current;
 
@@ -46,6 +47,7 @@ public final class App {
         s = new Settings(store);
         u.metric = s.metric;
         timer = new PerfTimer(store);
+        traction = new Traction(store);
         timer.setMetric(s.metric);
         screens = new Screen[] {new HomeScreen(), new EngineScreen(), new HudScreen(), new ChassisScreen(),
                 new VehicleScreen(), new TimerScreen(), new ExplorerScreen(), new SettingsScreen()};
@@ -86,7 +88,9 @@ public final class App {
         v.trackPeaks();
         u.metric = s.metric;
         timer.setMetric(s.metric);
+        traction.update(v, dt);
         timer.update(v.speedKmh(), dt);
+        timer.noteSlip(traction.slipPct);
 
         hits.clear();
 

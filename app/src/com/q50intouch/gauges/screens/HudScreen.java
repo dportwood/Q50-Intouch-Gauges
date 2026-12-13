@@ -5,6 +5,7 @@ import com.q50intouch.gauges.core.Draw;
 import com.q50intouch.gauges.core.Gfx;
 import com.q50intouch.gauges.core.Screen;
 import com.q50intouch.gauges.core.Sig;
+import com.q50intouch.gauges.core.Traction;
 import com.q50intouch.gauges.core.Units;
 import com.q50intouch.gauges.core.Vehicle;
 
@@ -63,9 +64,16 @@ public final class HudScreen extends Screen {
         x += tw + tg;
         small(g, x, tt, x + tw, "Coolant", Units.fmt(u.temp(v.coolantC()), 0), u.tempUnit());
         x += tw + tg;
+        // traction: estimated wheel slip, coloured by Grip / Slip / Wheelspin
+        Traction tr = a.traction;
+        int tc = Traction.statusColor(tr.status);
+        float slip = a.smooth("hud.slip", tr.slipPct);
         Draw.card(g, x, tt, App.R, App.B);
-        Draw.label(g, "Throttle", x + 14, tt + 25, Draw.LABEL, Gfx.LEFT);
-        Draw.bar(g, x + 14, App.B - 26, App.R - 14, App.B - 16, a.smooth("hud.thr", v.throttlePct()) / 100f, Draw.WHITE);
+        Draw.label(g, "Traction", x + 14, tt + 25, Draw.LABEL, Gfx.LEFT);
+        if (tr.status != Traction.UNKNOWN) Draw.label(g, Traction.shortName(tr.status), App.R - 14, tt + 25, tc, Gfx.RIGHT);
+        Draw.valueUnit(g, Float.isNaN(slip) ? "–" : Units.fmt(slip, 0), "%", x + 14, App.B - 22, 24,
+                tr.status == Traction.SPIN ? Draw.RED_TEXT : Draw.WHITE, Gfx.LEFT);
+        Draw.bar(g, x + 70, App.B - 30, App.R - 14, App.B - 24, Float.isNaN(slip) ? Float.NaN : slip / 25f, tc);
     }
 
     private static void small(Gfx g, float l, float t, float r, String name, String value, String unit) {

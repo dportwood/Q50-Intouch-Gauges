@@ -19,6 +19,8 @@ public final class PerfTimer {
     public float lastResult = Float.NaN;
     public float lastTrapKmh = Float.NaN;
     public float lastDistance = Float.NaN;
+    /** Highest estimated wheel slip (percent) during the current / last run. */
+    public float runPeakSlip, lastPeakSlip = Float.NaN;
     /** Speed (km/h) vs time samples of the current or last run, 20 Hz. */
     public final float[] curve = new float[600];
     public int curveN;
@@ -43,6 +45,11 @@ public final class PerfTimer {
     }
 
     public void setMetric(boolean m) { metric = m; }
+
+    /** Feed the estimated wheel slip each frame; the peak is kept per run. */
+    public void noteSlip(float pct) {
+        if (state == RUNNING && !Float.isNaN(pct) && pct > runPeakSlip) runPeakSlip = pct;
+    }
 
     public float startKmh() {
         switch (mode) {
@@ -80,6 +87,7 @@ public final class PerfTimer {
                     state = RUNNING;
                     elapsed = 0;
                     distance = 0;
+                    runPeakSlip = 0;
                     curveN = 0;
                     sampleClock = 0;
                     // interpolate the start crossing inside this frame
@@ -99,6 +107,7 @@ public final class PerfTimer {
                 while (sampleClock >= 0.05f) { addSample(kmh); sampleClock -= 0.05f; }
                 if (finished(prev, kmh, dt)) {
                     state = DONE;
+                    lastPeakSlip = runPeakSlip;
                     save();
                 } else if (elapsed > 40 || aborted(kmh)) {
                     state = NOT_READY;

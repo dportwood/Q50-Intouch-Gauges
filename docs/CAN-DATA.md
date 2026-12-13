@@ -51,6 +51,8 @@ The head unit doesn't expose these as sensors: **manifold pressure, intake air t
 
 **HP and torque:** type 12 (torque) and type 32 (power = rpm × Nm) come from the engine computer's own torque estimate, not a dyno measurement. When a car sends only one, the app calculates the other: power (kW) = torque (Nm) × rpm × 1.047e-4, which is hp = lb-ft × rpm ÷ 5252.
 
+**Wheel slip and AWD:** there are no wheel-speed, AWD torque-split or traction-control signals. The app estimates slip from speed against the G-sensor, and from rpm against speed in manual gears 3–7 (see the README). Signals 46–50 are unnamed on other cars; if one changes during a hard launch on yours, it may be traction related.
+
 **Oil pressure:** the VQ37VHR has an oil pressure switch, not a sender, so type 16 is expected to be missing or meaningless. The Engine screen then shows torque in its place.
 
 If one of the unnamed or flag signals turns out to track something useful on your car, open **Data Explorer**, pick it, choose a scale and tap **Show on Home**.
